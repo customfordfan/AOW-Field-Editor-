@@ -6,7 +6,7 @@
 <title>AOG Field Editor</title>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
-<link rel="stylesheet" href="css/editor.css?v=c9f5620a">
+<link rel="stylesheet" href="css/editor.css?v=18620504">
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute">
@@ -85,7 +85,7 @@
     <div id="ribbon">
       <div class="rpanel" data-tab="feld">
         <div class="grp"><div class="gbody">
-          <button class="big c-file" id="btnRoot"><svg class="ic"><use href="#i-folder"/></svg><span data-i18n="btnRoot">AgOpenGPS-Ordner wählen</span></button>
+          <button class="big c-file" id="btnRoot"><svg class="ic"><use href="#i-folder"/></svg><span data-i18n="btnRoot">AOG-/AOW-Ordner wählen</span></button>
           <button class="big c-file" id="btnRegrant" style="display:none"><svg class="ic"><use href="#i-key"/></svg><span data-i18n="btnRegrant">Zugriff erlauben</span></button>
           <button class="big c-file" id="btnNewField"><svg class="ic"><use href="#i-newfield"/></svg><span data-i18n="btnNewField">Neues Feld</span></button>
           <button class="big c-file" id="btnRenField" disabled><svg class="ic"><use href="#i-rename"/></svg><span data-i18n="btnRenField">Umbenennen</span></button>
@@ -200,7 +200,7 @@
       <div class="muted" style="margin-top:6px" data-i18n="rootHelp">Einmal Dokumente\AgOpenGPS\Fields wählen – der Ordner wird gemerkt. Danach einfach ein Feld anklicken.</div>
       <div id="fallback" style="display:none">
         <div class="muted" data-i18n-html="fallback">Dein Browser kann keine Ordner öffnen. Markiere im Feldordner <b>alle Dateien</b> (Strg+A):</div>
-        <input type="file" id="fileIn" multiple accept=".txt,.png">
+        <input type="file" id="fileIn" multiple accept=".txt,.png,.jpg,.jpeg,.webp,.geojson,.json">
       </div>
       <div id="agshare" class="muted warn" style="display:none;margin-top:6px" data-i18n="agshare">
         Dieses Feld ist mit AgShare verknüpft. Ist dort „Automatisch laden“ aktiv, überschreibt AOG deine Änderungen beim Öffnen mit der Cloud-Version.
@@ -229,9 +229,9 @@
         <div class="toolSlot"></div>
         <h2 data-i18n="hSave">Speichern</h2>
         <ul class="muted" data-i18n-html="saveHelp">
-          <li>Vorher das Feld in AgOpenGPS <b>schließen</b>.</li>
+          <li>Vorher das Feld in AgOpenGPS oder AgOpenWeb <b>schließen</b>.</li>
           <li>Alle geänderten Dateien werden vorher in den Unterordner <i>Backup_…</i> gesichert.</li>
-          <li>Nach Grenzänderung in AOG das <b>Vorgewende neu erstellen</b>.</li>
+          <li>Nach Grenzänderung das <b>Vorgewende neu erstellen</b>.</li>
         </ul>
       </div>
       <div class="pp" data-tab="grenze">
@@ -277,23 +277,24 @@
   <footer id="statusbar"><span id="status"></span><span id="sbCoord"></span></footer>
 </div>
 
-<script src="js/01-i18n.js?v=dd313a96"></script>
-<script src="js/02-map.js?v=e3aee08b"></script>
-<script src="js/03-files.js?v=a1be08fd"></script>
-<script src="js/04-layers.js?v=ec8a2c62"></script>
+<script src="js/01-i18n.js?v=8de040d0"></script>
+<script src="js/02-map.js?v=81df53d1"></script>
+<script src="js/03-files.js?v=c22191c5"></script>
+<script src="js/03b-agopenweb.js?v=d6f6ab1b"></script>
+<script src="js/04-layers.js?v=a1c16b01"></script>
 <script src="js/05-boundary-tools.js?v=2424c467"></script>
-<script src="js/06-export.js?v=65407364"></script>
-<script src="js/07-import.js?v=04fbc4aa"></script>
-<script src="js/08-split-combine.js?v=2f70fe63"></script>
-<script src="js/09-overlay.js?v=1d3f1e87"></script>
-<script src="js/10-tracks.js?v=03613323"></script>
-<script src="js/11-new-field.js?v=e212ec16"></script>
-<script src="js/12-geometry.js?v=e8b0ea0e"></script>
-<script src="js/13-settings.js?v=56921bc2"></script>
+<script src="js/06-export.js?v=55ec5422"></script>
+<script src="js/07-import.js?v=ce6599a5"></script>
+<script src="js/08-split-combine.js?v=46a254e2"></script>
+<script src="js/09-overlay.js?v=2dde88ff"></script>
+<script src="js/10-tracks.js?v=7c4ed4db"></script>
+<script src="js/11-new-field.js?v=d3be88c3"></script>
+<script src="js/12-geometry.js?v=b89e30e3"></script>
+<script src="js/13-settings.js?v=debe1d2d"></script>
 <script src="js/14-headland-tram-tools.js?v=233753d4"></script>
-<script src="js/15-measure.js?v=e8bf4533"></script>
-<script src="js/16-ui.js?v=80180ebb"></script>
-<script src="js/17-maps.js?v=8c2318de"></script>
+<script src="js/15-measure.js?v=cd23da51"></script>
+<script src="js/16-ui.js?v=e6568dee"></script>
+<script src="js/17-maps.js?v=653e58aa"></script>
 <script src="js/18-gps.js?v=0cadca04"></script>
 </body>
 </html>

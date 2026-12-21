@@ -2,7 +2,7 @@
 
 🇦🇹 [Deutsche Version](README.de.md)
 
-A browser-based editor for [AgOpenGPS](https://github.com/AgOpenGPS-Official/AgOpenGPS) fields. It opens the field folder directly, shows everything on a satellite map and writes the files back in AgOpenGPS format, with no detour through KML.
+A browser-based editor for [AgOpenGPS](https://github.com/AgOpenGPS-Official/AgOpenGPS) and [AgOpenWeb](https://github.com/AgOpenGPS-Official/AgOpenWeb) fields. It opens the field folder directly, shows everything on a satellite map and writes the files back in the same program's format, with no detour through KML.
 
 **▶ Use it here: https://skafuu.github.io/aog-field-editor/**
 
@@ -100,16 +100,28 @@ The layout works like Office: tabs at the top for **Field, Boundary, Tracks, Hea
 - Angle between two lines: click line 1 and line 2 on the map – a track (for curves the straight line from start to end counts) or an automatically detected field side. The angle is shown in the side panel and at the intersection on the map.
 
 **Field list**
-- Choose the folder `Documents\AgOpenGPS` once. All fields then appear in a searchable list, and one click opens a field. Vehicles and tools are read from the same folder. The folder is remembered. (If you choose only `Fields`, you can edit fields but have no vehicle/tool profiles.)
+- Choose the folder `Documents\AgOpenGPS` or `Documents\AgOpenWeb` once. All fields then appear in a searchable list, and one click opens a field. Vehicles and tools are read from the same folder. The folder is remembered. (If you choose only `Fields`, you can edit fields but have no vehicle/tool profiles.)
+
+**AgOpenWeb**
+- Choose `Documents\AgOpenWeb` and everything above works on its fields (`field.geojson`), with these differences:
+  - Inner boundaries keep what AgOpenWeb knows about them: hard, low or soft, and turn, go round or drive through. Switching **drive-through** on or off here changes only that choice.
+  - Flags have AgOpenWeb's ten colours. Renaming a track also updates the track that is chosen in AgOpenWeb.
+  - After moving the outer boundary, headlands around the whole boundary or along the passes are worked out again by AgOpenWeb when it opens the field. Headland edges drawn one by one belong to the old boundary and are removed; the editor says so.
+  - A headland made here replaces AgOpenWeb's headland segments, so AgOpenWeb uses exactly the line drawn here.
+  - The worked area of the last job is shown but not changed, and the field's origin stays where it is because the worked area is tied to it.
+  - Tramlines are set up in AgOpenWeb itself, which stores no lines, so those tools are greyed out.
+- If AgOpenWeb has changed the field since you opened it here, the editor does not overwrite it and offers to reload.
+- Anything in `field.geojson` that the editor does not know is kept. Fields made by a newer format version are shown but not saved.
+- A folder that still has AgOpenGPS files (`Field.txt`) opens as an AgOpenGPS field, because AgOpenWeb imports those files the next time it opens it.
 
 ## Usage
 
 1. Open **https://skafuu.github.io/aog-field-editor/** in **Chrome or Edge**. Alternatively, download `index.html` and open it from your computer.
-2. In the **Field** tab, click **"Choose AgOpenGPS folder"** and select `Documents\AgOpenGPS`.
+2. In the **Field** tab, click **"Choose AOG/AOW folder"** and select `Documents\AgOpenGPS` or `Documents\AgOpenWeb`.
 3. Click a field on the left, edit it, then click **"Save"** at the top.
 
 Important:
-- **Close the field in AgOpenGPS before saving.** AgOpenGPS saves when it closes a field and would otherwise overwrite your changes.
+- **Close the field in AgOpenGPS or AgOpenWeb before saving.** Both save when they close a field and would otherwise overwrite your changes.
 - After changing the boundary, **rebuild the headland** in AgOpenGPS.
 - Before every save, the editor copies the previous files into a `Backup_<date-time>` subfolder of the field folder. For your first tries, still work on a copy of the field.
 - If the field is linked to **AgShare** with auto load enabled, AgOpenGPS loads the cloud version when the field is opened and your local changes are replaced. The editor warns you about this.
@@ -120,6 +132,7 @@ Firefox cannot open folders. There you select the field files by hand and get th
 
 - The conversion between latitude/longitude and a field's local metres matches `LocalPlane` in AgOpenGPS.
 - The file formats (`Field.txt`, `Boundary.txt`, `Flags.txt`, `TrackLines.txt`, `Headland.txt`, `Headlines.txt`, `Sections.txt`, `Contour.txt`, `Tram.txt`, `RecPath.txt`, `Elevation.txt`, `BackPic.txt`) follow the AgOpenGPS source code (`develop` branch, 2026) and were tested with real fields.
+- AgOpenWeb fields follow its `Docs/FIELD_FILE_FORMATS.md` (format version 1). Fields saved by the editor were read back with AgOpenWeb's own code.
 - Files in the field folder that the editor does not know are left untouched.
 
 ## Code structure
@@ -132,6 +145,7 @@ Plain HTML, CSS and JavaScript – no build step, no framework (only [Leaflet](h
 | `js/01-i18n.js` | German / English texts |
 | `js/02-map.js` | Local plane (like AgOpenGPS `LocalPlane`), state, map, editing boundary points, origin |
 | `js/03-files.js` | Reading and writing the AgOpenGPS files, loading/saving, fields folder |
+| `js/03b-agopenweb.js` | Reading and writing AgOpenWeb fields (`field.geojson`), its worked area and profiles |
 | `js/04-layers.js` | Showing the field layers (tracks, headland, tramlines …) |
 | `js/05-boundary-tools.js` | Tool frame (side panel), drawing boundaries, boundary from coverage |
 | `js/06-export.js` | Export: KML, GeoJSON, shapefile, ISOXML |

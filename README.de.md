@@ -2,7 +2,7 @@
 
 🇬🇧 [English version](README.md)
 
-Ein Editor im Browser für Felder aus [AgOpenGPS](https://github.com/AgOpenGPS-Official/AgOpenGPS). Er öffnet den Feldordner direkt, zeigt alles auf einem Satellitenbild und schreibt die Dateien im Format von AgOpenGPS zurück. Ein Umweg über KML ist nicht nötig.
+Ein Editor im Browser für Felder aus [AgOpenGPS](https://github.com/AgOpenGPS-Official/AgOpenGPS) und [AgOpenWeb](https://github.com/AgOpenGPS-Official/AgOpenWeb). Er öffnet den Feldordner direkt, zeigt alles auf einem Satellitenbild und schreibt die Dateien im Format desselben Programms zurück. Ein Umweg über KML ist nicht nötig.
 
 **▶ Hier direkt benutzen: https://skafuu.github.io/aog-field-editor/**
 
@@ -100,16 +100,28 @@ Die Bedienung ist aufgebaut wie in Office: Oben gibt es Register für **Feld, Gr
 - Winkel zwischen zwei Linien: Linie 1 und Linie 2 auf der Karte anklicken – eine Spur (bei Kurven zählt die Gerade von Anfang bis Ende) oder eine automatisch erkannte Feldseite. Der Winkel steht in der Seitenleiste und am Schnittpunkt auf der Karte.
 
 **Felder-Liste**
-- Einmal den Ordner `Dokumente\AgOpenGPS` wählen. Danach stehen alle Felder in einer Liste mit Suche, ein Klick öffnet das Feld. Fahrzeuge und Geräte liest der Editor aus demselben Ordner. Der Ordner wird gemerkt. (Wer nur `Fields` wählt, kann die Felder bearbeiten, hat aber keine Fahrzeug-/Geräteprofile.)
+- Einmal den Ordner `Dokumente\AgOpenGPS` oder `Dokumente\AgOpenWeb` wählen. Danach stehen alle Felder in einer Liste mit Suche, ein Klick öffnet das Feld. Fahrzeuge und Geräte liest der Editor aus demselben Ordner. Der Ordner wird gemerkt. (Wer nur `Fields` wählt, kann die Felder bearbeiten, hat aber keine Fahrzeug-/Geräteprofile.)
+
+**AgOpenWeb**
+- `Dokumente\AgOpenWeb` wählen, dann geht alles oben auch mit dessen Feldern (`field.geojson`), mit diesen Unterschieden:
+  - Innengrenzen behalten, was AgOpenWeb über sie weiß: hart, niedrig oder weich, und wenden, umfahren oder durchfahren. Der Schalter **befahrbar** ändert hier nur diese Wahl.
+  - Fahnen haben die zehn Farben von AgOpenWeb. Wird eine Spur umbenannt, bleibt sie in AgOpenWeb die gewählte Spur.
+  - Nach dem Verschieben der Außengrenze rechnet AgOpenWeb Vorgewende um die ganze Grenze oder entlang der Spuren beim Öffnen neu. Einzeln gezeichnete Kanten gehören zur alten Grenze und fallen weg; der Editor sagt das.
+  - Ein hier erstelltes Vorgewende ersetzt die Vorgewende-Abschnitte von AgOpenWeb, damit genau die hier gezeichnete Linie gilt.
+  - Die bearbeitete Fläche des letzten Auftrags wird angezeigt, aber nicht verändert. Der Ursprung des Feldes bleibt, weil die bearbeitete Fläche daran hängt.
+  - Fahrgassen werden in AgOpenWeb selbst eingestellt, es speichert keine Linien. Diese Werkzeuge sind deshalb ausgegraut.
+- Hat AgOpenWeb das Feld geändert, seit es hier geöffnet wurde, überschreibt der Editor nichts und bietet an, neu zu laden.
+- Was der Editor in `field.geojson` nicht kennt, bleibt erhalten. Felder einer neueren Formatversion werden angezeigt, aber nicht gespeichert.
+- Liegen in einem Ordner noch Dateien von AgOpenGPS (`Field.txt`), öffnet er sich als AgOpenGPS-Feld, weil AgOpenWeb diese Dateien beim nächsten Öffnen einliest.
 
 ## Benutzung
 
 1. **https://skafuu.github.io/aog-field-editor/** in **Chrome oder Edge** öffnen. Alternativ `index.html` herunterladen und vom eigenen Rechner öffnen.
-2. Im Register **Feld** auf **„AgOpenGPS-Ordner wählen“** klicken und `Dokumente\AgOpenGPS` auswählen.
+2. Im Register **Feld** auf **„AOG-/AOW-Ordner wählen“** klicken und `Dokumente\AgOpenGPS` oder `Dokumente\AgOpenWeb` auswählen.
 3. Links ein Feld anklicken, bearbeiten, oben **„Speichern“**.
 
 Wichtig:
-- **Das Feld vorher in AgOpenGPS schließen.** AgOpenGPS speichert beim Schließen und würde deine Änderungen sonst überschreiben.
+- **Das Feld vorher in AgOpenGPS oder AgOpenWeb schließen.** Beide speichern beim Schließen und würden deine Änderungen sonst überschreiben.
 - Nach einer Änderung an der Grenze in AgOpenGPS das **Vorgewende neu erstellen**.
 - Vor jedem Speichern legt der Editor die bisherigen Dateien in einem Unterordner `Backup_<Datum-Uhrzeit>` im Feldordner ab. Beim ersten Ausprobieren trotzdem besser mit einer Kopie des Feldes arbeiten.
 - Ist das Feld mit **AgShare** verknüpft und dort „Automatisch laden“ aktiv, lädt AgOpenGPS beim Öffnen die Cloud-Version. Deine lokalen Änderungen werden dann überschrieben. Der Editor weist darauf hin.
@@ -132,6 +144,7 @@ Reines HTML, CSS und JavaScript – ohne Build-Schritt und ohne Framework (nur [
 | `js/01-i18n.js` | Texte Deutsch / Englisch |
 | `js/02-map.js` | Lokale Ebene (wie `LocalPlane` in AgOpenGPS), Zustand, Karte, Grenzpunkte bearbeiten, Ursprung |
 | `js/03-files.js` | AgOpenGPS-Dateien lesen und schreiben, Laden/Speichern, Felder-Ordner |
+| `js/03b-agopenweb.js` | Felder von AgOpenWeb lesen und schreiben (`field.geojson`), bearbeitete Fläche und Profile |
 | `js/04-layers.js` | Ebenen anzeigen (Spuren, Vorgewende, Fahrgassen …) |
 | `js/05-boundary-tools.js` | Werkzeug-Rahmen (Seitenleiste), Grenze zeichnen, Grenze aus Fahrspur |
 | `js/06-export.js` | Export: KML, GeoJSON, Shapefile, ISOXML |

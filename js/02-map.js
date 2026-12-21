@@ -27,6 +27,8 @@ let plane = null, diskPlane = null;  // aktueller Ursprung / Ursprung der Dateie
 let bnds = [], flags = [], flagsDirty = false;
 let active = 0, sel = -1, selFlag = -1, undo = [], unsaved = false, mode = '';
 let dirHandle = null;
+// Feld von AgOpenWeb: alles aus field.geojson (js/03b-agopenweb.js); null = Feld von AgOpenGPS. rootAow: neue Felder dort im Format von AgOpenWeb
+let aow = null, rootAow = false;
 // Oberfläche: gewähltes Register, Feldliste/Seitenleiste ein (gemerkt). Bearbeitbar ist nur, was zum Register gehört.
 const ui = { tab: 'feld', nav: true, props: true };
 try { Object.assign(ui, JSON.parse(localStorage.getItem('aogUi') || '{}')); } catch (e) { }
@@ -119,7 +121,7 @@ map.on('moveend', drawMarkers);
 function drawFlags() {
   flagLayer.clearLayers();
   flags.forEach((f, i) => {
-    const ic = L.divIcon({ className: '', html: `<div class="flag${i === selFlag ? ' sel' : ''}" style="--c:${FLAG_COLORS[f.color] || FLAG_COLORS[0]}"></div>`, iconSize: [18, 24], iconAnchor: [2, 24] });
+    const ic = L.divIcon({ className: '', html: `<div class="flag${i === selFlag ? ' sel' : ''}" style="--c:${flagColors()[f.color] || FLAG_COLORS[0]}"></div>`, iconSize: [18, 24], iconAnchor: [2, 24] });
     const edit = ui.tab === 'fahnen';                      // nur im Register Fahnen verschiebbar und anklickbar
     const m = L.marker([f.lat, f.lon], { icon: ic, draggable: edit, interactive: edit, zIndexOffset: 1000 });
     m.bindTooltip(t('flagTip', i + 1) + (f.notes ? ': ' + f.notes : ''), { direction: 'top', offset: [6, -24] });
@@ -290,6 +292,7 @@ function setOrigin(la, lo) {
   drawAll();
 }
 function askOrigin(la, lo) {
+  if (originFixed()) { setStatus(t('aowOrigin'), 'err'); return; }
   const d = distM(plane.lat0, plane.lon0, la, lo);
   startTool({
     title: 'hOrigin', params: [], msgHtml: true, okLabel: 'apply',
@@ -301,6 +304,9 @@ function askOrigin(la, lo) {
     ok() { setOrigin(la, lo); setStatus(t('originMoved'), 'ok'); }
   });
 }
+// AgOpenWeb rechnet bearbeitete Fläche, Vorgewende-Abschnitte und mehr in Metern ab dem Ursprung: bei einem bestehenden Feld bleibt er
+const originFixed = () => !!aow && !aow.isNew;
 function startOriginPick() {
+  if (originFixed()) { setStatus(t('aowOrigin'), 'err'); return; }
   startTool({ title: 'btnOriginClick', params: [], msg: () => t('originPickMsg'), onClick: p => askOrigin(p.lat, p.lng) });
 }

@@ -184,16 +184,20 @@ function buildOutputs() {
 
 // ---------- Laden / Speichern ----------
 function load(found, keepView) {
-  if (found['Field.txt'] === undefined) throw new Error(t('errNoField'));
+  const A = found['Field.txt'] === undefined && found[AOW_FILE] !== undefined ? parseAow(found) : null;
+  if (!A && found['Field.txt'] === undefined) throw new Error(t('errNoField'));
   closeTool();
-  files = found;
+  files = found; aow = A;
   bndListDirty = false; newFieldName = null; clearedFiles = {};
   for (const k in generated) delete generated[k];
   ghostLayer.clearLayers();
-  const [la, lo] = parseField(files['Field.txt']);
-  plane = diskPlane = Plane(la, lo);
-  bnds = files['Boundary.txt'] ? parseBoundary(files['Boundary.txt']) : [];
-  flags = files['Flags.txt'] ? parseFlags(files['Flags.txt']) : [];
+  if (aow) { plane = diskPlane = aow.plane; bnds = aow.bnds; flags = aow.flags; }
+  else {
+    const [la, lo] = parseField(files['Field.txt']);
+    plane = diskPlane = Plane(la, lo);
+    bnds = files['Boundary.txt'] ? parseBoundary(files['Boundary.txt']) : [];
+    flags = files['Flags.txt'] ? parseFlags(files['Flags.txt']) : [];
+  }
   active = 0; sel = -1; selFlag = -1; undo = []; unsaved = false; flagsDirty = false;
   renderBndList();
   document.getElementById('agshare').style.display = files['agshare.txt'] !== undefined ? 'block' : 'none';
@@ -205,6 +209,7 @@ function load(found, keepView) {
   const bad = initExtras();
   const list = Object.keys(files).filter(n => n !== 'agshare.txt').join(', ');
   setStatus(t('loaded', list) + (bad.length ? t('unreadable', bad.join(', ')) : ''), bad.length ? 'err' : 'ok');
+  if (aow) { if (aow.readOnly) setStatus(t('aowNewer'), 'err'); return; }      // AgOpenWeb rechnet auch mit wenigen Grenzpunkten richtig
   const sparse = bnds.filter((b, i) => fenceTooSparse(b.pts, i));
   if (sparse.length) {
     sparse.forEach(b => b.dirty = true); unsaved = true; updateInfo();
@@ -247,6 +252,7 @@ function renderBndList() {
 }
 
 async function readDir(dir) {
+  if (await aowIsField(dir)) return aowReadDir(dir);
   const found = {}; realName = {};
   const lower = Object.fromEntries(KNOWN.map(n => [n.toLowerCase(), n]));
   setBackPic(null);
@@ -285,7 +291,7 @@ const idbSet = (k, v) => idb('readwrite', st => st.put(v, k));
 
 // Gewählt wird der Ordner AgOpenGPS (darin Fields und die Fahrzeug-/Geräteprofile) – oder wie früher direkt Fields
 async function useRoot(h) {
-  aogRoot = null; rootHandle = h;
+  aogRoot = null; rootHandle = h; rootAow = /agopenweb/i.test(h.name);
   try { rootHandle = await h.getDirectoryHandle('Fields'); aogRoot = h; } catch (e) { /* direkt der Fields-Ordner */ }
   showRoot(h.name);
   $('btnRegrant').style.display = 'none';
@@ -293,6 +299,7 @@ async function useRoot(h) {
   loadProfiles();
   for await (const [name, e] of rootHandle.entries()) {
     if (e.kind !== 'directory') continue;
+    if (await aowIsField(e)) { fieldNames.push(name); rootAow = true; continue; }
     try { await e.getFileHandle('Field.txt'); fieldNames.push(name); } catch (err) { /* kein Feld */ }
   }
   fieldNames.sort((a, b) => a.localeCompare(b, 'de'));
@@ -389,10 +396,11 @@ async function renameField(old, name) {
     await rootHandle.removeEntry(from, { recursive: true });
     return d;
   };
-  const done = d => {
+  const done = async d => {
     fieldNames = fieldNames.filter(n => n !== old); fieldNames.push(name); fieldNames.sort((a, b) => a.localeCompare(b, 'de'));
     dirHandle = d; currentField = name;
     renderFieldList(); updateInfo(); updateTitle();
+    if (aow) try { await aowRenamed(d, name); } catch (e) { console.warn('rename', e); }
   };
   try {
     let d;
@@ -400,11 +408,11 @@ async function renameField(old, name) {
       const tmp = name + ' ~' + Date.now().toString(36);
       d = await moveDir(await moveDir(dirHandle, old, tmp), tmp, name);
     } else d = await moveDir(dirHandle, old, name);
-    done(d);
+    await done(d);
     setStatus(t('fieldRenamed', old, name), 'ok');
   } catch (err) {
     const hasNew = await exists(name), hasOld = await exists(old);
-    if (hasNew && !hasOld) { done(await rootHandle.getDirectoryHandle(name)); setStatus(t('fieldRenamed', old, name), 'ok'); return; }
+    if (hasNew && !hasOld) { await done(await rootHandle.getDirectoryHandle(name)); setStatus(t('fieldRenamed', old, name), 'ok'); return; }
     if (hasNew && hasOld && old.toLowerCase() !== name.toLowerCase() && !fieldNames.includes(name)) {      // Kopie ist fertig, nur der alte Ordner ließ sich nicht löschen (z. B. in AOG offen)
       fieldNames.push(name); fieldNames.sort((a, b) => a.localeCompare(b, 'de'));
       dirHandle = await rootHandle.getDirectoryHandle(name); currentField = name;
@@ -422,7 +430,8 @@ async function openField(name) {
     load(await readDir(d));
     dirHandle = d; currentField = name;
     renderFieldList(); updateInfo(); updateTitle();
-    setStatus(t('fieldLoaded', name), 'ok');
+    if (aow) aowLoadCoverage(d);
+    if (!(aow && aow.readOnly)) setStatus(t('fieldLoaded', name), 'ok');
   } catch (err) { setStatus(t('error', err.message), 'err'); }
 }
 $('fieldList').onchange = e => {
@@ -445,9 +454,11 @@ $('fieldList').onchange = e => {
 
 document.getElementById('fileIn').onchange = async e => {
   try {
-    const found = {}; realName = {};
+    let found = {}; realName = {};
     setBackPic(null);
-    for (const f of e.target.files) {
+    const all = Object.fromEntries([...e.target.files].map(f => [f.name, f])), has = n => Object.keys(all).some(k => k.toLowerCase() === n);
+    if (has(AOW_FILE) && !has('field.txt')) found = await aowPickFiles(all);
+    else for (const f of e.target.files) {
       const k = KNOWN.find(n => n.toLowerCase() === f.name.toLowerCase());
       if (k) { found[k] = await f.text(); realName[k] = f.name; }
       if (f.name.toLowerCase() === 'backpic.png') setBackPic(f);
@@ -460,6 +471,7 @@ document.getElementById('fileIn').onchange = async e => {
 async function saveField() {
   // neues Feld: Ursprung in die Feldmitte, damit „Drive In“ das Feld findet
   if (newFieldName && bnds[0] && !originChanged()) { const c = centroid(bnds[0].pts), [la, lo] = plane.inv(c.e, c.n); setOrigin(la, lo); }
+  if (aow) return saveAow();
   const outs = newFieldName ? { ...newFieldTemplates(), ...buildOutputs() } : buildOutputs(), names = Object.keys(outs);
   if (!names.length) { setStatus(t('nothingToSave'), ''); return true; }
   try {

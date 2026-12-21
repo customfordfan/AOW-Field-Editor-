@@ -9,7 +9,7 @@ const clipTram = (G, X) => G.map(l => l.map(v => plane.fwd(v[0], v[1]))).flatMap
 function fieldSpecFrom(name, ring, inners, tracks, flg, tram) {
   const X = polyIndex(ring);
   const tl = clipTram(tram || [], X);
-  return { name, rings: [ring.map(llOf)].concat(inners.map(r => r.map(llOf))), tracks, flags: flg.filter(fl => X.inside(plane.fwd(fl.lat, fl.lon))).map(fl => ({ ...fl })), tram: tl };
+  return { name, rings: [Object.assign(ring.map(llOf), { props: aow && bnds[0] ? specRing(bnds[0], 0).props : undefined })].concat(inners.map(r => Object.assign(r.map(llOf), { props: r.props }))), tracks, flags: flg.filter(fl => X.inside(plane.fwd(fl.lat, fl.lon))).map(fl => ({ ...fl })), tram: tl };
 }
 // Spuren des offenen Feldes in Breite/Länge (AB-Linien und Kurven; Grenz-Kurven passen nach dem Teilen nicht mehr)
 const tracksLL = (list, inv) => list.filter(tr => !tr.deleted && (tr.mode === 2 || tr.mode === 4)).map(tr => tr.mode === 2 ? { name: tr.name, mode: 2, aLL: inv(tr.a), bLL: inv(tr.b) } : { name: tr.name, mode: 4, heading: tr.heading, pts: tr.pts });
@@ -73,14 +73,14 @@ async function writeFieldSpec(sp) {
   map.fitBounds(L.latLngBounds(sp.rings[0]), { animate: false });     // vorläufiger Ursprung = Feldmitte
   createField(sp.name, () => { });
   if (newFieldName !== sp.name) throw new Error(t('fieldExists', sp.name));
-  bnds = sp.rings.map(r => ({ flagLines: ['False'], pts: r.map(v => plane.fwd(v[0], v[1])), orig: [], dirty: true }));
+  bnds = sp.rings.map((r, i) => ({ flagLines: [aow && i && r.props && aowDrive(r.props) ? 'True' : 'False'], pts: r.map(v => plane.fwd(v[0], v[1])), orig: [], dirty: true, carry: r.props }));
   active = 0; bndListDirty = true;
   sp.tracks.forEach(tr => {
     if (tr.mode === 2) { const a = diskPlane.fwd(...tr.aLL), b = diskPlane.fwd(...tr.bLL); addTrack({ name: tr.name, mode: 2, heading: normH(Math.atan2(b.e - a.e, b.n - a.n)), a: [a.e, a.n], b: [b.e, b.n], pts: [] }); }
     else addTrack({ name: tr.name, mode: tr.mode || 4, heading: tr.heading, pts: tr.pts });
   });
-  flags = sp.flags; flagsDirty = true;
-  if (sp.tram.length) setTramData({ outer: [], inner: [], lines: sp.tram });
+  flags = aow ? sp.flags.map((f, i) => ({ ...f, id: i + 1 })) : sp.flags; flagsDirty = true;   // AgOpenWeb: jede Nummer nur einmal
+  if (sp.tram.length && !aow) setTramData({ outer: [], inner: [], lines: sp.tram });
   unsaved = true;
   if (!await saveField()) throw new Error(t('saveFailed', sp.name));
 }
@@ -191,7 +191,7 @@ function startSplit() {
     okEnabled: () => !busy && !!parts && (cfg.splitMode === 0 ? nameOk(names[0]) : nameOk(names[1], names[0]) && nameOk(names[0], names[1])),
     ok() {
       const mode = cfg.splitMode, [A, B] = parts, inside = (P, r) => inPoly(r[0], P);
-      const inn = bnds.slice(1).map(b => b.pts), tram = tramGeoms(ex.tram);
+      const inn = bnds.slice(1).map(b => specRing(b, 1)), tram = tramGeoms(ex.tram);
       const spec = (nm, P) => fieldSpecFrom(nm.trim(), P, inn.filter(r => inside(P, r)), fitTracks(ex.tracks, P), flags, tram);
       (async () => {
         try {
@@ -234,6 +234,7 @@ function startSplit() {
 }
 // Kombinieren: zweites Feld wählen, Verbindungspunkt 1 und 2 anklicken – dort springt die neue Grenze hinüber
 async function readOtherField(name) {
+  if (await aowIsField(await rootHandle.getDirectoryHandle(name))) return readOtherAow(await rootHandle.getDirectoryHandle(name), name);
   const d = await rootHandle.getDirectoryHandle(name), fl = {}, want = ['Field.txt', 'Boundary.txt', 'TrackLines.txt', 'Flags.txt', 'Tram.txt'];
   for await (const [n, h] of d.entries()) { const k = want.find(w => w.toLowerCase() === n.toLowerCase()); if (h.kind === 'file' && k) fl[k] = await (await h.getFile()).text(); }   // nur lesen, das offene Feld bleibt unberührt
   const [la, lo] = parseField(fl['Field.txt']), pl = Plane(la, lo), keep = diskPlane;
@@ -319,7 +320,7 @@ function startCombine() {
     },
     okEnabled: () => !busy && !!merged && nameOk(),
     ok() {
-      const inn = bnds.slice(1).map(b => b.pts).concat(other.rings.slice(1).map(r => r.map(v => plane.fwd(v[0], v[1]))));
+      const inn = bnds.slice(1).map(b => specRing(b, 1)).concat(other.rings.slice(1).map(r => Object.assign(r.map(v => plane.fwd(v[0], v[1])), { props: r.props })));
       const sp = fieldSpecFrom(name.trim(), merged, inn, tracksLL(ex.tracks, v => wgs(v[0], v[1])).concat(other.tracks), flags.concat(other.flags), tramGeoms(ex.tram).concat(other.tram));
       (async () => {
         try { setStatus(t('combBusy')); await writeFieldSpec(sp); await openField(sp.name); setStatus(t('combDone', sp.name, orig, other.name), 'ok'); }

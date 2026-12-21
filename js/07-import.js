@@ -360,10 +360,11 @@ function importRest(sel) {
     setHeadland(Q.map((p, i) => { const a = Q[(i - 1 + n) % n], c = Q[(i + 1) % n]; return { e: p.e, n: p.n, h: normH(Math.atan2(c.e - a.e, c.n - a.n)) }; }));
   }
   // Vorgewende-Linien
-  sel.filter(it => it.kind === 'line' && it.role === 'headlines').forEach(it => { ex.headlines.push({ name: it.name || t('L_headlines'), pts: it.pts.map(v => [v[0], v[1]]), show: it.pts.length > 3, isNew: true }); listDirty.headlines = true; unsaved = true; });
+  // (in AgOpenWeb ist die erste solche Linie das Vorgewende selbst, dort kämen sie ihm in die Quere)
+  if (!aow) sel.filter(it => it.kind === 'line' && it.role === 'headlines').forEach(it => { ex.headlines.push({ name: it.name || t('L_headlines'), pts: it.pts.map(v => [v[0], v[1]]), show: it.pts.length > 3, isNew: true }); listDirty.headlines = true; unsaved = true; });
   // Fahrgassen: geschlossene Linien = Randfahrgasse (größte außen, nächste innen), offene = Fahrgassen
   const tl = sel.filter(it => it.kind === 'line' && it.role === 'tram');
-  if (tl.length) {
+  if (tl.length && !aow) {
     const closed = [], open = [];
     tl.forEach(it => { const a = plane.fwd(...it.pts[0]), b = plane.fwd(...it.pts[it.pts.length - 1]); (it.pts.length > 3 && dSq(a, b) < 4 ? closed : open).push(it.pts.map(v => [v[0], v[1]])); });
     const ar = r => area(r.map(v => plane.fwd(v[0], v[1])));

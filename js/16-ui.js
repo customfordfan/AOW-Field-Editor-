@@ -125,7 +125,8 @@ function updateInfo() {
   document.getElementById('btnBndCov').disabled = !(plane && ex.sections && ex.sections.patches.length);
   document.getElementById('btnBndCov').title = plane && !(ex.sections && ex.sections.patches.length) ? t('needCoverage') : '';
   document.getElementById('btnSimp').disabled = !bnds[active];
-  document.getElementById('btnOriginCenter').disabled = !bnds[0];
+  document.getElementById('btnOriginCenter').disabled = !bnds[0] || originFixed();
+  ['btnOriginClick', 'btnOriginReset'].forEach(id => { document.getElementById(id).disabled = !plane || originFixed(); });
   ['btnHdAround', 'btnHdSlice'].forEach(id => { document.getElementById(id).disabled = !bnds[0]; });
 
   renderFlagList();
@@ -141,6 +142,7 @@ function updateInfo() {
     h += '<br>' + t('farthest', far.toFixed(0));
     if (far > 500) h += '<br><span class="warn">' + t('outside500') + '</span>';
   }
+  if (originFixed()) h += '<br>' + esc(t('aowOrigin'));
   if (originChanged()) h += '<br><span class="warn">' + t('movedBy', distM(diskPlane.lat0, diskPlane.lon0, plane.lat0, plane.lon0).toFixed(0)) + '</span>';
   oi.innerHTML = h;
 }
@@ -214,7 +216,7 @@ function renderFlagList(force) {
     wrap.className = 'flagrow' + (i === selFlag ? ' on' : '');
     row.className = 'bndrow';
     row.onclick = () => selectFlag(i);
-    ic.className = 'fic'; ic.style.background = FLAG_COLORS[f.color] || FLAG_COLORS[0];
+    ic.className = 'fic'; ic.style.background = flagColors()[f.color] || FLAG_COLORS[0];
     nm.className = 'nm';
     nm.append(t('flagTip', i + 1));
     if (f.notes) { const n = document.createElement('i'); n.textContent = ' · ' + f.notes; nm.append(n); }
@@ -227,16 +229,16 @@ function renderFlagList(force) {
       const det = document.createElement('div'), co = coordInput(f.lat, f.lon, (a, c) => { f.lat = a; f.lon = c; flagsDirty = unsaved = true; drawFlags(); renderFlagList(true); }), sw = document.createElement('div'), note = document.createElement('input');
       det.className = 'fdet';
       sw.className = 'swatches';
-      ['red', 'green', 'purple'].forEach((c, k) => {
+      flagColorNames().forEach((c, k) => {
         const b = document.createElement('button'), s = document.createElement('span');
         b.className = f.color === k ? 'on' : '';
-        s.style.background = FLAG_COLORS[k];
+        s.style.background = flagColors()[k];
         b.append(s, t(c));
         b.onclick = () => { f.color = k; flagsDirty = unsaved = true; drawFlags(); renderFlagList(); };
         sw.append(b);
       });
       note.placeholder = t('phNote'); note.value = f.notes || '';
-      note.oninput = () => { f.notes = note.value.replace(/,/g, ' '); flagsDirty = unsaved = true; drawFlags(); };
+      note.oninput = () => { f.notes = aow ? note.value : note.value.replace(/,/g, ' '); flagsDirty = unsaved = true; drawFlags(); };
       note.onchange = () => renderFlagList(true);
       det.append(co, gpsButton((a, c) => { f.lat = a; f.lon = c; flagsDirty = unsaved = true; drawFlags(); renderFlagList(true); }), sw, note);
       wrap.append(det);

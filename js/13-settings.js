@@ -15,11 +15,13 @@ async function readSettings(fh) {
 async function loadProfiles() {
   profiles = { vehicles: [], tools: [], env: null };
   if (aogRoot) {
-    for (const [dir, key] of [['VehicleProfiles', 'vehicles'], ['ToolProfiles', 'tools']]) {
+    // AgOpenGPS: VehicleProfiles/ToolProfiles (XML), AgOpenWeb: Vehicles/Tools (JSON)
+    for (const [dir, key] of [['VehicleProfiles', 'vehicles'], ['Vehicles', 'vehicles'], ['ToolProfiles', 'tools'], ['Tools', 'tools']]) {
       try {
         const d = await aogRoot.getDirectoryHandle(dir);
         for await (const [name, h] of d.entries())
           if (h.kind === 'file' && /\.xml$/i.test(name)) { try { profiles[key].push({ name: name.slice(0, -4), s: await readSettings(h) }); } catch (e) { } }
+          else if (h.kind === 'file' && /\.json$/i.test(name) && !/\.AutoSteer\.json$/i.test(name)) { try { const s = await readAowProfile(h, key); if (s) profiles[key].push({ name: name.slice(0, -5), s }); } catch (e) { } }
       } catch (e) { /* Ordner fehlt */ }
       profiles[key].sort((a, b) => a.name.localeCompare(b.name, 'de'));
     }
@@ -157,7 +159,8 @@ function renderCfg() {
   $('btnTramMid').disabled = !(T && T.lines.length >= 2);
   $('btnTramDel').disabled = !nT;
   $('btnTramCut').disabled = !(ex.tram && ex.tram.lines.length);
-  $('tramInfo').innerHTML = !plane ? '–' : t('tramHave', T ? T.lines.length : 0, T && T.outer.length > 1 ? t('yes') : t('no'));
+  if (aow) ['btnTram', 'btnTramRing'].forEach(id => { $(id).disabled = true; $(id).title = t('aowTram'); }); else $('btnTramRing').title = '';
+  $('tramInfo').innerHTML = !plane ? '–' : aow ? esc(t('aowTram')) : t('tramHave', T ? T.lines.length : 0, T && T.outer.length > 1 ? t('yes') : t('no'));
 }
 const INT_KEYS = new Set(['autoKind', 'nR', 'nL', 'smoothW', 'smoothRound', 'passes', 'side', 'fillSide', 'hdWidths', 'nA', 'nB', 'withRing', 'ringCount', 'trim', 'fillLines', 'tramTrack', 'tramTrack2']);
 const RERENDER = new Set(['fillLines', 'withRing', 'hdKind', 'impTarget', 'splitMode']);        // diese Umschalter ändern, welche Einstellungen gezeigt werden

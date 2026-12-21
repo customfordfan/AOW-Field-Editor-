@@ -157,6 +157,7 @@ function parseBackPic(txt) {
 }
 
 function parseExtras() {
+  if (aow) { listDirty = { tracks: false, headlines: false }; hiTrack = -1; return aowExtras(); }
   const bad = [];
   const tryP = (f, fn, def) => { if (files[f] === undefined) return def; try { return fn(files[f]); } catch (e) { bad.push(f); return def; } };
   const toWgs = b => b.map(v => wgs(v[0], v[1]));
@@ -184,7 +185,7 @@ function exCount(id) {
     case 'tram': return ex.tram ? ex.tram.lines.length + (ex.tram.outer.length > 1) + (ex.tram.inner.length > 1) : 0;
     case 'tramw': return ex.tram && (ex.tram.lines.length || ex.tram.outer.length > 1) ? 1 : 0;
     case 'contour': return ex.contour.length;
-    case 'recpath': return ex.recpath.length > 1 ? 1 : 0;
+    case 'recpath': return ex.recpath.length > 1 ? 1 + (ex.recMore || []).length : 0;
     case 'backpic': return ex.backpic && backPicUrl ? 1 : 0;
     case 'flags': return flags.length;
   }
@@ -199,7 +200,8 @@ function drawLayer(id) {
   if (id === 'flags') return;
   g.clearLayers();
   const line = (pts, style) => L.polyline(pts, { renderer: cv, interactive: false, ...style }).addTo(g);
-  if (id === 'sections' && ex.sections) {
+  if (id === 'sections' && ex.sections && ex.sections.img) L.imageOverlay(ex.sections.img, ex.sections.bounds, { pane: 'backpic', opacity: .5, zIndex: 2 }).addTo(g);
+  else if (id === 'sections' && ex.sections) {
     // jede Fahrt einzeln und halb durchsichtig: wo doppelt bearbeitet wurde, wird es dunkler
     ex.sections.patches.forEach(p => {
       const k = p.color.slice(0, 3).map(c => Math.max(0, Math.min(255, Math.round(c)))).join(',');
@@ -241,7 +243,7 @@ function drawLayer(id) {
     drawBands(g, bandPolys(ex.tram.lines.map(P), { outer: P(ex.tram.outer), inner: P(ex.tram.inner) }, cfg));
   }
   if (id === 'contour') ex.contour.forEach(a => line(a, { color: '#7fff00', weight: 1.5 }));
-  if (id === 'recpath' && ex.recpath.length > 1) line(ex.recpath, { color: '#00e5ff', weight: 2 });
+  if (id === 'recpath' && ex.recpath.length > 1) [ex.recpath, ...(ex.recMore || [])].forEach((a, i) => line(a, { color: '#00e5ff', weight: i ? 1 : 2 }));
   if (id === 'backpic' && ex.backpic && backPicUrl) L.imageOverlay(backPicUrl, ex.backpic, { pane: 'backpic', opacity: .9 }).addTo(g);
 }
 
@@ -278,7 +280,7 @@ function renderLayerList() {
     eye.append(label + extra);
     eye.onclick = () => { setLayer(id, !layerOn[id]); renderLayerList(); };
     row.append(eye);
-    if ((CLEAR_FILES[id] || id === 'flags' || id === 'tracks') && n) row.append(iconBtn('trash', t('clearTitle'), () => clearLayer(id, label)));
+    if ((CLEAR_FILES[id] || id === 'flags' || id === 'tracks') && n && !(aow && id === 'sections')) row.append(iconBtn('trash', t('clearTitle'), () => clearLayer(id, label)));
     box.append(row);
     showLayer(id);
   });

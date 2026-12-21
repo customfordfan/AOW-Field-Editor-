@@ -75,7 +75,8 @@ function createField(name, then) {
   if (!name) return;
   if (fieldNames.some(n => n.toLowerCase() === name.toLowerCase())) { setStatus(t('fieldExists', name), 'err'); return; }
   const c = map.getCenter();                                 // vorläufiger Ursprung, beim Speichern in die Feldmitte
-  load({ 'Field.txt': [aogStamp(), '$FieldDir', 'FieldNew', '$Offsets', '0,0', 'Convergence', '0', 'StartFix', c.lat + ',' + c.lng].join('\r\n') }, true);
+  if (rootAow) { load({ [AOW_FILE]: newAowText(c.lat, c.lng) }, true); aow.isNew = true; updateInfo(); }
+  else load({ 'Field.txt': [aogStamp(), '$FieldDir', 'FieldNew', '$Offsets', '0,0', 'Convergence', '0', 'StartFix', c.lat + ',' + c.lng].join('\r\n') }, true);
   dirHandle = null; currentField = ''; newFieldName = name; unsaved = true;
   renderFieldList();
   setStatus(t('newFieldStarted', name), 'ok');

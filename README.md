@@ -4,7 +4,7 @@
 
 A browser-based editor for [AgOpenGPS](https://github.com/AgOpenGPS-Official/AgOpenGPS) and [AgOpenWeb](https://github.com/AgOpenGPS-Official/AgOpenWeb) fields. It opens the field folder directly, shows everything on a satellite map and writes the files back in the same program's format, with no detour through KML.
 
-**▶ Use it here: https://skafuu.github.io/aog-field-editor/**
+**▶ Use it here: https://customfordfan.github.io/AOW-Field-Editor-/**
 
 The editor is **a single HTML file**. It needs no installation and no server, and it never sends your field data anywhere. The only things loaded from the internet are the map tiles and the map library [Leaflet](https://leafletjs.com/). The interface is available in **English and German**: it follows your browser language, and you can switch with **DE | EN** at the top.
 
@@ -116,7 +116,7 @@ The layout works like Office: tabs at the top for **Field, Boundary, Tracks, Hea
 
 ## Usage
 
-1. Open **https://skafuu.github.io/aog-field-editor/** in **Chrome or Edge**. Alternatively, download `index.html` and open it from your computer.
+1. Open **https://customfordfan.github.io/AOW-Field-Editor-/** in **Chrome or Edge**. Alternatively, download `index.html` and open it from your computer.
 2. In the **Field** tab, click **"Choose AOG/AOW folder"** and select `Documents\AgOpenGPS` or `Documents\AgOpenWeb`.
 3. Click a field on the left, edit it, then click **"Save"** at the top.
 

@@ -6,7 +6,7 @@
 <title>AOG Field Editor</title>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
-<link rel="stylesheet" href="css/editor.css?v=18620504">
+<link rel="stylesheet" href="css/editor.css?v=782f765d">
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute">
@@ -62,6 +62,7 @@
   <symbol id="i-implement" viewBox="0 0 24 24"><path d="M2 8h20M12 4v4"/><path d="M4.5 8v7l-1 2M9.5 8v7l-1 2M14.5 8v7l-1 2M19.5 8v7l-1 2"/></symbol>
   <symbol id="i-spacing" viewBox="0 0 24 24"><path d="M3.5 5v14M20.5 5v14M4 12h16M7 9l-3 3 3 3M17 9l3 3-3 3"/></symbol>
   <symbol id="i-angle" viewBox="0 0 24 24"><path d="M3 20h18M3 20L15 4"/><path d="M10 20a7 7 0 0 0-2.7-5.5"/></symbol>
+  <symbol id="i-elev" viewBox="0 0 24 24"><path d="M2 19l6-10 4 6 3-4 7 8z"/><circle cx="8" cy="9" r="1.4" fill="currentColor"/><circle cx="15" cy="11" r="1.4" fill="currentColor"/></symbol>
   <symbol id="i-logo" viewBox="0 0 24 24"><path d="M3 19l3-13 13-2 2 13z"/><path d="M6 15l12-2M5 11l13-2"/></symbol>
 </svg>
 <div id="app">
@@ -81,6 +82,7 @@
       <button data-tab="vorgewende" data-i18n="tabVorgewende">Vorgewende</button>
       <button data-tab="fahrgassen" data-i18n="tabFahrgassen">Fahrgassen</button>
       <button data-tab="fahnen" data-i18n="tabFahnen">Fahnen</button>
+      <button data-tab="hoehen" data-i18n="tabHoehen">Höhen</button>
     </nav>
     <div id="ribbon">
       <div class="rpanel" data-tab="feld">
@@ -188,6 +190,29 @@
           <button class="big c-meas" id="btnMeasAngle"><svg class="ic"><use href="#i-angle"/></svg><span data-i18n="btnMeasAngle">Winkel</span></button>
         </div><div class="gcap" data-i18n="gMeasure">Messen</div></div>
       </div>
+      <div class="rpanel" data-tab="hoehen">
+        <div class="grp"><div class="gbody">
+          <button class="big c-elev" id="elField"><svg class="ic"><use href="#i-elev"/></svg><span data-i18n="elField">Dieses Feld</span></button>
+          <button class="big c-file" id="elOpen"><svg class="ic"><use href="#i-folder"/></svg><span data-i18n="elOpen">Höhendatei öffnen</span></button>
+          <button class="big c-elev" id="elDemo"><svg class="ic"><use href="#i-smooth"/></svg><span data-i18n="elDemo">Demo-Hügel</span></button>
+          <input type="file" id="elFile" accept=".csv,.txt" style="display:none">
+        </div><div class="gcap" data-i18n="gElev">Höhenpunkte</div></div>
+        <div class="grp"><div class="gbody"><div class="gchecks">
+          <button class="lbtn on" id="elPoints"><svg class="ic"><use href="#i-eye"/></svg><span data-i18n="elPoints">Aufgezeichnete Punkte</span></button>
+          <button class="lbtn on" id="elGrid"><svg class="ic"><use href="#i-eye"/></svg><span data-i18n="elGrid">Geschätztes Gelände</span></button>
+          <button class="lbtn on" id="elBnd"><svg class="ic"><use href="#i-eye"/></svg><span data-i18n="elBnd">Feldgrenze</span></button>
+        </div></div><div class="gcap" data-i18n="gShow">Anzeigen</div></div>
+        <div class="grp"><div class="gbody">
+          <button class="big c-view" id="elReset"><svg class="ic"><use href="#i-fit"/></svg><span data-i18n="elReset">Ansicht zurücksetzen</span></button>
+          <button class="big c-view" id="elSlide"><svg class="ic"><use href="#i-map"/></svg><span data-i18n="elSlide">Ein Finger schiebt</span></button>
+        </div><div class="gcap" data-i18n="gView">Ansicht</div></div>
+        <div class="grp"><div class="gbody">
+          <button class="big c-elev" id="elLiveBtn"><svg class="ic"><use href="#i-tractor"/></svg><span id="elLiveTxt"></span></button>
+          <div class="gchecks">
+          <button class="lbtn on" id="elFollow"><svg class="ic"><use href="#i-eye"/></svg><span data-i18n="elFollow">Traktor folgen</span></button>
+          </div>
+        </div><div class="gcap" data-i18n="gLive">Traktor live</div></div>
+      </div>
     </div>
   </header>
 
@@ -200,7 +225,7 @@
       <div class="muted" style="margin-top:6px" data-i18n="rootHelp">Einmal Dokumente\AgOpenGPS\Fields wählen – der Ordner wird gemerkt. Danach einfach ein Feld anklicken.</div>
       <div id="fallback" style="display:none">
         <div class="muted" data-i18n-html="fallback">Dein Browser kann keine Ordner öffnen. Markiere im Feldordner <b>alle Dateien</b> (Strg+A):</div>
-        <input type="file" id="fileIn" multiple accept=".txt,.png,.jpg,.jpeg,.webp,.geojson,.json">
+        <input type="file" id="fileIn" multiple accept=".txt,.csv,.png,.jpg,.jpeg,.webp,.geojson,.json">
       </div>
       <div id="agshare" class="muted warn" style="display:none;margin-top:6px" data-i18n="agshare">
         Dieses Feld ist mit AgShare verknüpft. Ist dort „Automatisch laden“ aktiv, überschreibt AOG deine Änderungen beim Öffnen mit der Cloud-Version.
@@ -209,6 +234,9 @@
     <div id="navGrip" data-i18n-title="gripTitle"></div>
 
     <div id="mapwrap"><div id="map"></div><div id="hint"></div>
+      <div id="elev" style="display:none"><canvas id="elCanvas"></canvas><div id="elMsg"></div>
+        <div id="elLegend"><span id="elLow"></span><i id="elRamp"></i><span id="elHigh"></span></div>
+      </div>
       <button id="togNav" class="paneTog" data-i18n-title="togNav">‹</button><button id="togProps" class="paneTog" data-i18n-title="togProps">›</button>
       <div id="toolbox" style="display:none">
         <h2 id="toolTitle"></h2>
@@ -271,17 +299,30 @@
         <div id="flagList" class="muted">–</div>
         <div class="muted" style="margin-top:6px" data-i18n="flagHelp">Fahne ziehen zum Verschieben, anklicken zum Bearbeiten.</div>
       </div>
+      <div class="pp" data-tab="hoehen">
+        <h2 data-i18n="hElev">Höhen</h2>
+        <div id="elInfo" class="info">–</div>
+        <label class="elrow"><span data-i18n="elEx">Überhöhung</span><b id="elExV"></b><input type="range" id="elEx" min="1" max="20" step="0.5"></label>
+        <label class="elrow"><span data-i18n="elCs">Rasterweite</span><b id="elCsV"></b><input type="range" id="elCs" min="0.5" max="10" step="0.5"></label>
+        <label class="elrow"><span data-i18n="elReach">Reichweite der Schätzung</span><b id="elReachV"></b><input type="range" id="elReach" min="3" max="40" step="1"></label>
+        <h2 data-i18n="gLive">Traktor live</h2>
+        <div id="elLiveSt" class="info"></div>
+        <details class="muted"><summary data-i18n="elHostHint">Nicht von selbst gefunden?</summary>
+          <input id="elHost" data-i18n-ph="elHostPh" placeholder="localhost:5174"><div data-i18n="elHostHelp"></div>
+        </details>
+        <ul class="muted" data-i18n-html="elHelp"></ul>
+      </div>
     </aside>
   </div>
 
   <footer id="statusbar"><span id="status"></span><span id="sbCoord"></span></footer>
 </div>
 
-<script src="js/01-i18n.js?v=8de040d0"></script>
-<script src="js/02-map.js?v=81df53d1"></script>
-<script src="js/03-files.js?v=c22191c5"></script>
-<script src="js/03b-agopenweb.js?v=d6f6ab1b"></script>
-<script src="js/04-layers.js?v=a1c16b01"></script>
+<script src="js/01-i18n.js?v=f518652e"></script>
+<script src="js/02-map.js?v=c5df1665"></script>
+<script src="js/03-files.js?v=76c6b0e4"></script>
+<script src="js/03b-agopenweb.js?v=1cc537db"></script>
+<script src="js/04-layers.js?v=2d02f494"></script>
 <script src="js/05-boundary-tools.js?v=2424c467"></script>
 <script src="js/06-export.js?v=55ec5422"></script>
 <script src="js/07-import.js?v=ce6599a5"></script>
@@ -293,8 +334,9 @@
 <script src="js/13-settings.js?v=debe1d2d"></script>
 <script src="js/14-headland-tram-tools.js?v=233753d4"></script>
 <script src="js/15-measure.js?v=cd23da51"></script>
-<script src="js/16-ui.js?v=e6568dee"></script>
+<script src="js/16-ui.js?v=36ec48ac"></script>
 <script src="js/17-maps.js?v=653e58aa"></script>
 <script src="js/18-gps.js?v=0cadca04"></script>
+<script src="js/19-elevation.js?v=d16bf515"></script>
 </body>
 </html>

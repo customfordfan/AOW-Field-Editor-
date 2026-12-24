@@ -3,6 +3,21 @@
 // ---------- Sprache (Deutsch / Englisch) ----------
 const I18N = {
   de: {
+    // Höhen in 3D (js/19-elevation.js)
+    tabHoehen: 'Höhen', gElev: 'Höhenpunkte', gView: 'Ansicht', gLive: 'Traktor live', hElev: 'Höhen',
+    elField: 'Dieses Feld', elOpen: 'Höhendatei öffnen', elDemo: 'Demo-Hügel', elPoints: 'Aufgezeichnete Punkte', elGrid: 'Geschätztes Gelände', elBnd: 'Feldgrenze',
+    elReset: 'Ansicht zurück', elSlide: 'Ein Finger schiebt', elConnect: 'Verbinden', elDisconnect: 'Trennen', elFollow: 'Traktor folgen',
+    elEx: 'Überhöhung', elCs: 'Rasterweite', elReach: 'Reichweite der Schätzung',
+    elNoField: 'Links ein Feld öffnen oder eine elevation.csv / Elevation.txt hierher ziehen.',
+    elNoPoints: 'Für dieses Feld sind keine Höhen aufgezeichnet. Das Aufzeichnen wird in AgOpenGPS oder AgOpenWeb eingeschaltet.',
+    elNoGl: 'Dieser Browser kann kein WebGL, die 3D-Ansicht geht hier nicht.',
+    elBadFile: '„{0}“ ist keine Höhendatei (es fehlt die Kopfzeile mit Latitude, Easting, Northing, Elevation).', elNoRows: '„{0}“ enthält keine Höhenpunkte.', elLoaded: '{0}: {1} Höhenpunkte.',
+    elFromField: 'Aufgezeichnet in diesem Feld', elInfo: '{0} Punkte, {1} × {2} m', elHeights: 'Höhe {0} bis {1} m (Unterschied {2} m)', elCoarse: 'Großes Feld: Raster hier {0} m',
+    elLiveOff: 'Nicht verbunden.', elLiveSearch: 'Suche AgOpenWeb auf diesem Rechner …', elLiveWait: 'Mit AgOpenWeb verbunden. Warte auf den Traktor …', elLiveLost: 'Verbindung zu AgOpenWeb verloren. Suche weiter …',
+    elLiveNone: 'AgOpenWeb auf diesem Rechner nicht gefunden, die Suche läuft weiter. Fragt der Browser nach dem Zugriff auf dieses Gerät oder das lokale Netz, bitte erlauben.',
+    elLive: 'Ost {0}, Nord {1}, {2} km/h', elLiveOutside: 'Ost {0}, Nord {1}, {2} km/h – außerhalb dieser Punkte. Ist in AgOpenWeb dasselbe Feld offen?',
+    elHostHint: 'Nicht von selbst gefunden?', elHostPh: 'Adresse, z. B. localhost:5174', elHostHelp: 'Läuft AgOpenWeb auf einem anderen Gerät, geht das nur mit dem heruntergeladenen Editor: Von einer https-Seite lässt der Browser solche Verbindungen nicht zu.',
+    elHelp: '<li>Punkte = aufgezeichnet, Gelände = geschätzt.</li><li>Ziehen dreht, Rechtsklick oder Umschalt + Ziehen schiebt, Mausrad zoomt, Doppelklick setzt die Ansicht zurück.</li><li>Zwei Finger zoomen und schieben.</li>',
     // AgOpenWeb
     aowBad: '{0} ist beschädigt oder kein Feld von AgOpenWeb.',
     aowNewer: 'Dieses Feld stammt von einer neueren AgOpenWeb-Version. Der Editor zeigt es an, speichert es aber nicht.',
@@ -155,6 +170,21 @@ const I18N = {
     twolNo: 'Diese Spurdatei hat ein altes Format – neue oder geänderte Spuren gehen hier nicht.'
   },
   en: {
+    // Elevation in 3D (js/19-elevation.js)
+    tabHoehen: 'Elevation', gElev: 'Elevation points', gView: 'View', gLive: 'Live tractor', hElev: 'Elevation',
+    elField: 'This field', elOpen: 'Open elevation file', elDemo: 'Demo hill', elPoints: 'Recorded points', elGrid: 'Guessed ground', elBnd: 'Field boundary',
+    elReset: 'Reset view', elSlide: 'One finger slides', elConnect: 'Connect', elDisconnect: 'Disconnect', elFollow: 'Follow the tractor',
+    elEx: 'Height exaggeration', elCs: 'Grid spacing', elReach: 'Reach of the guess',
+    elNoField: 'Open a field on the left, or drop an elevation.csv / Elevation.txt here.',
+    elNoPoints: 'No elevation is recorded for this field. Recording is switched on in AgOpenGPS or AgOpenWeb.',
+    elNoGl: 'This browser has no WebGL, so the 3D view does not work here.',
+    elBadFile: '“{0}” is not an elevation file (the header line with Latitude, Easting, Northing, Elevation is missing).', elNoRows: '“{0}” has no elevation points.', elLoaded: '{0}: {1} elevation points.',
+    elFromField: 'Recorded in this field', elInfo: '{0} points, {1} × {2} m', elHeights: 'Height {0} to {1} m (difference {2} m)', elCoarse: 'Large field: the grid here is {0} m',
+    elLiveOff: 'Not connected.', elLiveSearch: 'Looking for AgOpenWeb on this computer …', elLiveWait: 'Connected to AgOpenWeb. Waiting for the tractor …', elLiveLost: 'Lost AgOpenWeb. Looking for it again …',
+    elLiveNone: 'AgOpenWeb not found on this computer. Still looking. If the browser asks, allow access to this device or the local network.',
+    elLive: 'East {0}, north {1}, {2} km/h', elLiveOutside: 'East {0}, north {1}, {2} km/h, outside these points. Is the same field open in AgOpenWeb?',
+    elHostHint: 'Not found by itself?', elHostPh: 'address, e.g. localhost:5174', elHostHelp: 'If AgOpenWeb runs on another device, use a downloaded copy of the editor: browsers do not allow that connection from an https page.',
+    elHelp: '<li>Dots = recorded, ground = a guess.</li><li>Drag turns, right-drag or Shift-drag slides, the wheel zooms, double-click resets the view.</li><li>Two fingers zoom and slide.</li>',
     // AgOpenWeb
     aowBad: '{0} is damaged or is not an AgOpenWeb field.',
     aowNewer: 'This field was made by a newer AgOpenWeb version. The editor shows it but does not save it.',

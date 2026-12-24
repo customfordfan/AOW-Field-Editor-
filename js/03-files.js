@@ -143,6 +143,7 @@ function shiftElevation(txt) {
   const { l, k } = replaceStartFix(txt);
   for (let i = k >= 0 ? k + 2 : 0; i < l.length; i++) {
     const w = l[i].split(',');
+    if (w.length > 8) w.splice(4, w.length - 6, '0', '0');    // ab 1000 m schreibt AgOpenGPS Easting/Northing mit Tausenderkomma
     if (w.length >= 6 && w.slice(0, 6).every(x => x.trim() !== '' && isFinite(+x))) {
       const p = plane.fwd(+w[0], +w[1]); w[4] = r3(p.e); w[5] = r3(p.n); l[i] = w.join(',');
     }

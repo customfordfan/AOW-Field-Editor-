@@ -366,5 +366,6 @@ function initExtras() {
   EXTRA_DEFS.forEach(([id]) => drawLayer(id));
   renderLayerList();
   renderNames();
+  if (typeof elevation !== 'undefined') elevation.refresh();       // nach Laden und Speichern (js/19-elevation.js)
   return bad;
 }

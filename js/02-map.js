@@ -84,6 +84,7 @@ function drawAll() {
   });
   renderBndList();
   drawActive(); drawMarkers(); drawFlags(); drawOrigin(); updateInfo();
+  if (typeof elevation !== 'undefined') elevation.refresh();   // Höhen in 3D (js/19-elevation.js)
 }
 
 function drawActive() {

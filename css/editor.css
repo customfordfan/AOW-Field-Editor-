@@ -239,3 +239,15 @@ button.gpsbtn .ic { width:16px; height:16px; color:#1e90ff; }
 .flagpick button.gpsbtn .ic { color:#e0393e; }
 .fpl { display:flex; flex-direction:column; gap:3px; margin-top:5px; }
 .fpl button { text-align:left; padding:3px 9px; font-size:12.5px; }
+/* Höhen in 3D (js/19-elevation.js): liegt über der Karte, die Pfeile am Rand bleiben oben */
+#elev { position:absolute; inset:0; z-index:1001; background:#14191f; }
+#elCanvas { position:absolute; inset:0; width:100%; height:100%; touch-action:none; cursor:grab; }
+#elCanvas:active { cursor:grabbing; }
+#elMsg { position:absolute; inset:0; display:flex; align-items:center; justify-content:center; padding:0 40px; text-align:center; font-size:17px; color:var(--muted); pointer-events:none; }
+#elLegend { position:absolute; left:50%; bottom:12px; transform:translateX(-50%); display:flex; align-items:center; gap:8px; padding:4px 10px; border-radius:6px;
+            background:rgba(0,0,0,.65); font-size:12.5px; font-variant-numeric:tabular-nums; white-space:nowrap; pointer-events:none; }
+#elRamp { width:120px; height:9px; border-radius:3px; }
+.elrow { display:grid; grid-template-columns:1fr auto; margin:8px 0; font-size:13px; }
+.elrow b { font-weight:600; font-variant-numeric:tabular-nums; }
+.elrow input { grid-column:1/3; padding:0; accent-color:var(--tab); }
+.c-elev .ic { color:#4cc9b0; }

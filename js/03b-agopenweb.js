@@ -6,7 +6,7 @@
 // Jedes Element (Grenze, Spur, Fahne …) merkt sich dazu sein Feature in „src“ und wird beim Speichern damit verglichen.
 const AOW_FILE = 'field.geojson', AOW_FORMAT = 1;
 const AOW_TEXTS = ['HeadlandSegments.json', 'PerImplement.json', 'ActiveTrack.txt', 'TramSystems.json', 'contours.geojson',
-  'recorded-paths.geojson', 'field.origin', 'agshare.txt'];
+  'recorded-paths.geojson', 'field.origin', 'agshare.txt', 'elevation.csv'];
 // Fahnenfarben von AgOpenWeb (FlagColor): Rot, Grün, Gelb, Blau, Orange, Lila, Cyan, Rosa, Weiß, Schwarz
 const AOW_FLAG_COLORS = ['#ff3b30', '#34c759', '#ffd60a', '#0a84ff', '#ff9500', '#af52de', '#32d7ef', '#ff7ab8', '#ffffff', '#000000'];
 const AOW_FLAG_NAMES = ['red', 'green', 'yellow', 'blue', 'orange', 'purple', 'cyan', 'pink', 'white', 'black'];

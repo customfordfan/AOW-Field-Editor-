@@ -10,7 +10,7 @@ Der Editor ist **eine einzige HTML-Datei**. Er braucht keine Installation und ke
 
 ## Funktionen
 
-Die Bedienung ist aufgebaut wie in Office: Oben gibt es Register für **Feld, Grenze, Spuren, Vorgewende, Fahrgassen, Fahnen & Messen** (in der Reihenfolge, in der man meist arbeitet), darunter die passenden Knöpfe. Links steht die Feldliste, rechts die Liste zum gewählten Register (Grenzen, Spuren, Fahne …), unten die Statuszeile mit Meldungen und der Mausposition. Feldliste und Seitenleiste lassen sich mit den Pfeilen an den Kartenrändern ein- und ausklappen, die Seitenleiste am Rand breiter oder schmaler ziehen. Bearbeiten lässt sich nur, was zum gewählten Register gehört (z. B. Grenzpunkte nur unter „Grenze“, Fahnen nur unter „Fahnen“), alles andere wird nur angezeigt. **Speichern** und **Rückgängig** sind immer oben links.
+Die Bedienung ist aufgebaut wie in Office: Oben gibt es Register für **Feld, Grenze, Spuren, Vorgewende, Fahrgassen, Fahnen & Messen, Höhen** (in der Reihenfolge, in der man meist arbeitet), darunter die passenden Knöpfe. Links steht die Feldliste, rechts die Liste zum gewählten Register (Grenzen, Spuren, Fahne …), unten die Statuszeile mit Meldungen und der Mausposition. Feldliste und Seitenleiste lassen sich mit den Pfeilen an den Kartenrändern ein- und ausklappen, die Seitenleiste am Rand breiter oder schmaler ziehen. Bearbeiten lässt sich nur, was zum gewählten Register gehört (z. B. Grenzpunkte nur unter „Grenze“, Fahnen nur unter „Fahnen“), alles andere wird nur angezeigt. **Speichern** und **Rückgängig** sind immer oben links.
 
 **Neues Feld**
 - Ein neues Feld anlegen wie in AgOpenGPS: Namen eingeben, Außengrenze auf die Karte klicken, speichern. Der Editor legt dieselben Dateien an wie AgOpenGPS bei einem neuen Feld und setzt den Ursprung in die Feldmitte.
@@ -99,6 +99,11 @@ Die Bedienung ist aufgebaut wie in Office: Oben gibt es Register für **Feld, Gr
 - Strecke oder Fläche mit Umfang: Punkte auf die Karte klicken. In der Seitenleiste stehen die Länge jeder Teilstrecke und die Winkel an den Punkten, auf der Karte Nummern und Winkel. Klicks rasten auf Grenzpunkten, Fahnen und der Grenze ein, und rechtwinklig zur Grenze – so lässt sich z. B. die Feldbreite genau messen. Geht auch ohne geöffnetes Feld.
 - Winkel zwischen zwei Linien: Linie 1 und Linie 2 auf der Karte anklicken – eine Spur (bei Kurven zählt die Gerade von Anfang bis Ende) oder eine automatisch erkannte Feldseite. Der Winkel steht in der Seitenleiste und am Schnittpunkt auf der Karte.
 
+**Höhen in 3D**
+- Das Register **Höhen** zeigt die im offenen Feld aufgezeichneten Höhen (`elevation.csv` von AgOpenWeb, `Elevation.txt` von AgOpenGPS) als Punkte, dazwischen das geschätzte Gelände und darüber die Feldgrenzen. Überhöhung, Rasterweite und Reichweite der Schätzung stellt man mit Reglern in der Seitenleiste ein. Am Feld ändert sich dabei nichts.
+- Eine andere Höhendatei lässt sich öffnen oder auf die Ansicht ziehen, zum Ausprobieren gibt es einen Demo-Hügel.
+- **Traktor live**: Läuft AgOpenWeb auf demselben Rechner, zeigt „Verbinden“ den Traktor und seine Spur auf dem Gelände. Der Editor sieht nur zu und gibt die Bedienung sofort zurück.
+
 **Felder-Liste**
 - Einmal den Ordner `Dokumente\AgOpenGPS` oder `Dokumente\AgOpenWeb` wählen. Danach stehen alle Felder in einer Liste mit Suche, ein Klick öffnet das Feld. Fahrzeuge und Geräte liest der Editor aus demselben Ordner. Der Ordner wird gemerkt. (Wer nur `Fields` wählt, kann die Felder bearbeiten, hat aber keine Fahrzeug-/Geräteprofile.)
 
@@ -160,6 +165,7 @@ Reines HTML, CSS und JavaScript – ohne Build-Schritt und ohne Framework (nur [
 | `js/16-ui.js` | Register, Seitenleisten, Bedienelemente, Sprachumschaltung |
 | `js/17-maps.js` | Amtliche Luftbilder nach Land, eigene Karten |
 | `js/18-gps.js` | Eigene Position live, Punkt auf aktuellen Standort |
+| `js/19-elevation.js` | Höhen in 3D, Traktor live aus AgOpenWeb |
 
 Die Dateien werden in dieser Reihenfolge geladen und teilen sich ihre Funktionen. `node tools/build-single.js` baut alles in eine einzige Datei `dist/aog-field-editor.html`, z. B. zum Weitergeben oder für die Offline-Nutzung. Vor dem Veröffentlichen hängt `node tools/stamp.js` an jeden CSS-/JS-Verweis in `index.html` einen Kennwert aus dem Dateiinhalt (`?v=…`) – so laden Browser geänderte Dateien sofort statt aus dem Zwischenspeicher.
 

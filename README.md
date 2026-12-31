@@ -110,7 +110,7 @@ The layout works like Office: tabs at the top for **Field, Boundary, Tracks, Hea
 - **Live tractor**: with AgOpenWeb running on the same computer, "Connect" shows the tractor and its trail on the ground. The editor only watches and gives control back at once.
 
 **Field list**
-- Choose the folder `Documents\AgOpenGPS` or `Documents\AgOpenWeb` once. All fields then appear in a searchable list, and one click opens a field. Vehicles and tools are read from the same folder. The folder is remembered. (If you choose only `Fields`, you can edit fields but have no vehicle/tool profiles.) You can also choose the folder of one field, such as a copy on the desktop: it opens at once, but creating, renaming, deleting, splitting and combining fields need the folder above.
+- Choose the folder `Documents\AgOpenGPS` or `Documents\AgOpenWeb` once. All fields then appear in a searchable list, and one click opens a field. Vehicles and tools are read from the same folder. The folder is remembered. (If you choose only `Fields`, you can edit fields but have no vehicle/tool profiles.)
 
 **AgOpenWeb**
 - Choose `Documents\AgOpenWeb` and everything above works on its fields (`field.geojson`), with these differences:

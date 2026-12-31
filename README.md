@@ -10,7 +10,7 @@ The editor is **a single HTML file**. It needs no installation and no server, an
 
 ## Features
 
-The layout works like Office: tabs at the top for **Field, Boundary, Tracks, Headland, Tramlines, Flags & Measure, Old lines, Elevation** (in the order you usually work), with the matching buttons below them. The field list is on the left, the list for the selected tab (boundaries, tracks, flag …) on the right, and the status bar at the bottom shows messages and the mouse position. The field list and the side panel can be collapsed with the arrows at the map edges, and the side panel can be dragged wider or narrower. Only what belongs to the selected tab can be edited (e.g. boundary points only under "Boundary", flags only under "Flags"); everything else is only shown. **Save** and **Undo** are always at the top left.
+The layout works like Office: tabs at the top for **Field, Boundary, Tracks, Headland, Tramlines, Flags & Measure, Old Line Converter, Elevation** (in the order you usually work), with the matching buttons below them. The field list is on the left, the list for the selected tab (boundaries, tracks, flag …) on the right, and the status bar at the bottom shows messages and the mouse position. The field list and the side panel can be collapsed with the arrows at the map edges, and the side panel can be dragged wider or narrower. Only what belongs to the selected tab can be edited (e.g. boundary points only under "Boundary", flags only under "Flags"); everything else is only shown. **Save** and **Undo** are always at the top left.
 
 **New field**
 - Create a new field like in AgOpenGPS: enter a name, click the outer boundary on the map, save. The editor writes the same files AgOpenGPS creates for a new field and puts the origin in the field center.
@@ -99,8 +99,8 @@ The layout works like Office: tabs at the top for **Field, Boundary, Tracks, Hea
 - Distance or area with perimeter: click points on the map. The side panel lists the length of every segment and the angles at the points; the map shows numbers and angles. Clicks snap to boundary points, flags and the boundary, and at right angles to the boundary – e.g. to measure the field width exactly. Works without an open field too.
 - Angle between two lines: click line 1 and line 2 on the map – a track (for curves the straight line from start to end counts) or an automatically detected field side. The angle is shown in the side panel and at the intersection on the map.
 
-**Old lines**
-- The **Old lines** tab shows every contour strip recorded in the field (`contours.geojson`, `Contour.txt`), numbered and colored in the order it was driven. Lines are added or taken away at either end one, ten or fifty at a time, with sliders, by typing a number, with the arrow keys or by playing them one after another. A clicked line can become the first or last one, or be left out.
+**Old Line Converter**
+- The **Old Line Converter** tab shows every contour strip recorded in the field (`contours.geojson`, `Contour.txt`), numbered and colored in the order it was driven. Lines are added or taken away at either end one, ten or fifty at a time, with sliders, by typing a number, with the arrow keys or by playing them one after another. A clicked line can become the first or last one, or be left out.
 - **Likely groups** marks where the lines start going over ground the group already covered, which is usually where a new crop begins. It is only a hint, the map decides.
 - The chosen lines are saved with a number of rows and a row spacing as `jobs/<name>/strips.geojsonl`, the file SureTrack in AgOpenWeb reads: every old line becomes one pass with all its rows. The old lines themselves are never changed. If the job already has lines, the editor asks first and puts them into a `Backup_…` folder. Lines under 5 m are left out, SureTrack does not take them.
 

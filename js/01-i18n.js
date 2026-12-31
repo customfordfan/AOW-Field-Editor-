@@ -4,7 +4,7 @@
 const I18N = {
   de: {
     // Höhen in 3D (js/19-elevation.js)
-    tabAlte: 'Alte Linien', gOlStep: 'Linien dazu / weg', gOlGo: 'Gruppe', olNewEnd: 'Neues Ende', olOldEnd: 'Altes Ende', olPlay: 'Abspielen', olPrev: 'Alles davor', olNext: 'Alles danach', olAll: 'Alle Linien', olFit: 'Einpassen', olAge: 'Farbe nach Alter', olRest: 'Übrige Linien grau', olWidth: 'Arbeitsbreite',
+    tabAlte: 'Alte Linien umwandeln', gOlStep: 'Linien dazu / weg', gOlGo: 'Gruppe', olNewEnd: 'Neues Ende', olOldEnd: 'Altes Ende', olPlay: 'Abspielen', olPrev: 'Alles davor', olNext: 'Alles danach', olAll: 'Alle Linien', olFit: 'Einpassen', olAge: 'Farbe nach Alter', olRest: 'Übrige Linien grau', olWidth: 'Arbeitsbreite',
     hOl: 'Alte Linien', olFirst: 'Erste (älteste) Linie', olLast: 'Letzte (neueste) Linie', olOlder: 'älter', olNewer: 'neuer', olFrom: 'Hier anfangen', olTo: 'Hier aufhören', olDropIt: 'Weglassen', olPutBack: 'Wieder dazu', olPicked: 'Linie {0} · {1} m',
     olShown: '{0} Linien gezeigt (Nr. {1} bis {2} von {3})', olKm: '{0} km, bei dieser Breite {1} ha', olLeftOut: '{0} weggelassen', olNoLines: 'In diesem Feld sind keine alten Linien aufgezeichnet.', olNoMore: 'Dort sind keine Linien mehr.',
     olSplitsYes: 'Vermutete Gruppen (ab hier laufen die Linien wieder über schon belegten Grund):', olSplitsNo: 'Keine deutliche Trennung gefunden: Die Linien laufen kaum über schon belegten Grund.', olGroup: 'Linien {0} bis {1} ({2})',
@@ -180,7 +180,7 @@ const I18N = {
   },
   en: {
     // Elevation in 3D (js/19-elevation.js)
-    tabAlte: 'Old lines', gOlStep: 'Add / take away lines', gOlGo: 'Group', olNewEnd: 'Newest end', olOldEnd: 'Oldest end', olPlay: 'Play', olPrev: 'All before', olNext: 'All after', olAll: 'All lines', olFit: 'Fit to view', olAge: 'Color by age', olRest: 'Other lines in grey', olWidth: 'Machine width',
+    tabAlte: 'Old Line Converter', gOlStep: 'Add / take away lines', gOlGo: 'Group', olNewEnd: 'Newest end', olOldEnd: 'Oldest end', olPlay: 'Play', olPrev: 'All before', olNext: 'All after', olAll: 'All lines', olFit: 'Fit to view', olAge: 'Color by age', olRest: 'Other lines in grey', olWidth: 'Machine width',
     hOl: 'Old lines', olFirst: 'First (oldest) line', olLast: 'Last (newest) line', olOlder: 'older', olNewer: 'newer', olFrom: 'Start here', olTo: 'End here', olDropIt: 'Leave out', olPutBack: 'Put back', olPicked: 'Line {0} · {1} m',
     olShown: '{0} lines shown (no. {1} to {2} of {3})', olKm: '{0} km, {1} ha at this width', olLeftOut: '{0} left out', olNoLines: 'No old lines were recorded in this field.', olNoMore: 'There are no more lines that way.',
     olSplitsYes: 'Likely groups (where the lines start going over ground already covered):', olSplitsNo: 'No clear split found: the lines hardly go over ground already covered.', olGroup: 'Lines {0} to {1} ({2})',

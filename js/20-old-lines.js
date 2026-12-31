@@ -351,7 +351,7 @@ const oldLines = (() => {
       else { stop(); layer.remove(); COVERING.forEach(showLayer); }
     },
     refresh() { if (!shown) return; uncover(); if (read()) update(); },
-    lang() { update(); }
+    lang() { if (shown) uncover(); update(); }
   };
 })();
-applyUi();                                                         // das gemerkte Register kann schon „Alte Linien“ sein
+applyUi();                                                         // das gemerkte Register kann schon „Alte Linien umwandeln“ sein

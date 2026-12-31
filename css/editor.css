@@ -261,5 +261,10 @@ button.gpsbtn .ic { width:16px; height:16px; color:#1e90ff; }
 #olPick .row button { padding:6px 4px; font-size:12.5px; }
 .olRamp { display:flex; align-items:center; gap:8px; font-size:12px; color:var(--muted); margin:6px 0 10px; }
 .olRamp i { flex:1; height:6px; border-radius:3px; background:linear-gradient(90deg,#4f7bff,#22d3ee,#a3e635,#ffb020); }
+.olGroups { margin:12px 0; padding:10px; border:2px solid var(--tab); border-radius:8px; background:rgba(76,187,108,.08); }
+.olGroups b { display:block; font-size:14px; }
+.olGroups button { margin:8px 0 0; padding:10px; border:1px solid #59616b; border-radius:6px; background:#3c4148; color:var(--fg); font-size:15px; font-weight:700; text-align:left; }
+.olGroups button:hover { background:#4a5058; }
+.olGroups button.on, .olGroups button.on:hover { background:var(--tab); border-color:var(--tab); color:#08130b; }
 .olTag span { position:absolute; transform:translate(-50%,-150%); padding:1px 6px; border-radius:4px; font:600 12px system-ui,sans-serif; white-space:nowrap; background:#fff; color:#000; }
 .olTag.old span { background:#4f7bff; color:#fff; } .olTag.pick span { background:#ff4fd8; }

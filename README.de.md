@@ -10,7 +10,7 @@ Der Editor ist **eine einzige HTML-Datei**. Er braucht keine Installation und ke
 
 ## Funktionen
 
-Die Bedienung ist aufgebaut wie in Office: Oben gibt es Register für **Feld, Grenze, Spuren, Vorgewende, Fahrgassen, Fahnen & Messen, Höhen** (in der Reihenfolge, in der man meist arbeitet), darunter die passenden Knöpfe. Links steht die Feldliste, rechts die Liste zum gewählten Register (Grenzen, Spuren, Fahne …), unten die Statuszeile mit Meldungen und der Mausposition. Feldliste und Seitenleiste lassen sich mit den Pfeilen an den Kartenrändern ein- und ausklappen, die Seitenleiste am Rand breiter oder schmaler ziehen. Bearbeiten lässt sich nur, was zum gewählten Register gehört (z. B. Grenzpunkte nur unter „Grenze“, Fahnen nur unter „Fahnen“), alles andere wird nur angezeigt. **Speichern** und **Rückgängig** sind immer oben links.
+Die Bedienung ist aufgebaut wie in Office: Oben gibt es Register für **Feld, Grenze, Spuren, Vorgewende, Fahrgassen, Fahnen & Messen, Alte Linien, Höhen** (in der Reihenfolge, in der man meist arbeitet), darunter die passenden Knöpfe. Links steht die Feldliste, rechts die Liste zum gewählten Register (Grenzen, Spuren, Fahne …), unten die Statuszeile mit Meldungen und der Mausposition. Feldliste und Seitenleiste lassen sich mit den Pfeilen an den Kartenrändern ein- und ausklappen, die Seitenleiste am Rand breiter oder schmaler ziehen. Bearbeiten lässt sich nur, was zum gewählten Register gehört (z. B. Grenzpunkte nur unter „Grenze“, Fahnen nur unter „Fahnen“), alles andere wird nur angezeigt. **Speichern** und **Rückgängig** sind immer oben links.
 
 **Neues Feld**
 - Ein neues Feld anlegen wie in AgOpenGPS: Namen eingeben, Außengrenze auf die Karte klicken, speichern. Der Editor legt dieselben Dateien an wie AgOpenGPS bei einem neuen Feld und setzt den Ursprung in die Feldmitte.
@@ -99,13 +99,18 @@ Die Bedienung ist aufgebaut wie in Office: Oben gibt es Register für **Feld, Gr
 - Strecke oder Fläche mit Umfang: Punkte auf die Karte klicken. In der Seitenleiste stehen die Länge jeder Teilstrecke und die Winkel an den Punkten, auf der Karte Nummern und Winkel. Klicks rasten auf Grenzpunkten, Fahnen und der Grenze ein, und rechtwinklig zur Grenze – so lässt sich z. B. die Feldbreite genau messen. Geht auch ohne geöffnetes Feld.
 - Winkel zwischen zwei Linien: Linie 1 und Linie 2 auf der Karte anklicken – eine Spur (bei Kurven zählt die Gerade von Anfang bis Ende) oder eine automatisch erkannte Feldseite. Der Winkel steht in der Seitenleiste und am Schnittpunkt auf der Karte.
 
+**Alte Linien**
+- Das Register **Alte Linien** zeigt alle im Feld aufgezeichneten Konturstreifen (`contours.geojson`, `Contour.txt`), nummeriert und gefärbt in der Reihenfolge, in der sie gefahren wurden. An beiden Enden lassen sich eine, zehn oder fünfzig Linien dazu- oder wegnehmen, mit Reglern, mit einer Nummer, mit den Pfeiltasten oder durch Abspielen. Eine angeklickte Linie kann die erste oder letzte werden oder wegbleiben.
+- **Vermutete Gruppen** zeigt, ab wo die Linien wieder über schon belegten Grund laufen, meist der Anfang einer neuen Ernte. Das ist nur ein Hinweis, entscheidend ist die Karte.
+- Die gewählten Linien werden mit Reihenzahl und Reihenabstand als `jobs/<Name>/strips.geojsonl` gespeichert, so wie SureTrack in AgOpenWeb sie liest: Jede alte Linie wird ein Durchgang mit allen Reihen. Die alten Linien selbst bleiben unverändert. Hat der Auftrag schon Linien, wird vorher gefragt und die alte Datei in einen Ordner `Backup_…` gelegt. Linien unter 5 m fallen weg, SureTrack nimmt sie nicht.
+
 **Höhen in 3D**
 - Das Register **Höhen** zeigt die im offenen Feld aufgezeichneten Höhen (`elevation.csv` von AgOpenWeb, `Elevation.txt` von AgOpenGPS) als Punkte, dazwischen das geschätzte Gelände und darüber die Feldgrenzen. Überhöhung, Rasterweite und Reichweite der Schätzung stellt man mit Reglern in der Seitenleiste ein. Am Feld ändert sich dabei nichts.
 - Eine andere Höhendatei lässt sich öffnen oder auf die Ansicht ziehen, zum Ausprobieren gibt es einen Demo-Hügel.
 - **Traktor live**: Läuft AgOpenWeb auf demselben Rechner, zeigt „Verbinden“ den Traktor und seine Spur auf dem Gelände. Der Editor sieht nur zu und gibt die Bedienung sofort zurück.
 
 **Felder-Liste**
-- Einmal den Ordner `Dokumente\AgOpenGPS` oder `Dokumente\AgOpenWeb` wählen. Danach stehen alle Felder in einer Liste mit Suche, ein Klick öffnet das Feld. Fahrzeuge und Geräte liest der Editor aus demselben Ordner. Der Ordner wird gemerkt. (Wer nur `Fields` wählt, kann die Felder bearbeiten, hat aber keine Fahrzeug-/Geräteprofile.)
+- Einmal den Ordner `Dokumente\AgOpenGPS` oder `Dokumente\AgOpenWeb` wählen. Danach stehen alle Felder in einer Liste mit Suche, ein Klick öffnet das Feld. Fahrzeuge und Geräte liest der Editor aus demselben Ordner. Der Ordner wird gemerkt. (Wer nur `Fields` wählt, kann die Felder bearbeiten, hat aber keine Fahrzeug-/Geräteprofile.) Auch der Ordner eines einzelnen Feldes geht, etwa eine Kopie auf dem Desktop: Das Feld öffnet sich sofort, aber Anlegen, Umbenennen, Löschen, Teilen und Kombinieren brauchen den Ordner darüber.
 
 **AgOpenWeb**
 - `Dokumente\AgOpenWeb` wählen, dann geht alles oben auch mit dessen Feldern (`field.geojson`), mit diesen Unterschieden:
@@ -166,6 +171,7 @@ Reines HTML, CSS und JavaScript – ohne Build-Schritt und ohne Framework (nur [
 | `js/17-maps.js` | Amtliche Luftbilder nach Land, eigene Karten |
 | `js/18-gps.js` | Eigene Position live, Punkt auf aktuellen Standort |
 | `js/19-elevation.js` | Höhen in 3D, Traktor live aus AgOpenWeb |
+| `js/20-old-lines.js` | Alte Linien nach Erntejahr, mit Reihen für SureTrack gespeichert |
 
 Die Dateien werden in dieser Reihenfolge geladen und teilen sich ihre Funktionen. `node tools/build-single.js` baut alles in eine einzige Datei `dist/aog-field-editor.html`, z. B. zum Weitergeben oder für die Offline-Nutzung. Vor dem Veröffentlichen hängt `node tools/stamp.js` an jeden CSS-/JS-Verweis in `index.html` einen Kennwert aus dem Dateiinhalt (`?v=…`) – so laden Browser geänderte Dateien sofort statt aus dem Zwischenspeicher.
 

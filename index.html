@@ -6,7 +6,7 @@
 <title>AOG Field Editor</title>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
-<link rel="stylesheet" href="css/editor.css?v=782f765d">
+<link rel="stylesheet" href="css/editor.css?v=8c676ac6">
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute">
@@ -46,6 +46,7 @@
   <symbol id="i-gps" viewBox="0 0 24 24"><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2.2" fill="currentColor"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></symbol>
   <symbol id="i-cut" viewBox="0 0 24 24"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M8.5 7.5 20 18M8.5 16.5 20 6"/></symbol>
   <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4.5v15l12-7.5z"/></symbol>
   <symbol id="i-up" viewBox="0 0 24 24"><path d="M6 15l6-6 6 6"/></symbol>
   <symbol id="i-down" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></symbol>
   <symbol id="i-autosides" viewBox="0 0 24 24"><path d="M4 17L6 6l9-3 6 8-6 9z" stroke-dasharray="2 2"/><path d="M6.5 15.5l1.4-8 6.4-2.2 4.2 5.8-4.3 6.4z"/></symbol>
@@ -82,6 +83,7 @@
       <button data-tab="vorgewende" data-i18n="tabVorgewende">Vorgewende</button>
       <button data-tab="fahrgassen" data-i18n="tabFahrgassen">Fahrgassen</button>
       <button data-tab="fahnen" data-i18n="tabFahnen">Fahnen</button>
+      <button data-tab="alte" data-i18n="tabAlte">Alte Linien</button>
       <button data-tab="hoehen" data-i18n="tabHoehen">Höhen</button>
     </nav>
     <div id="ribbon">
@@ -189,6 +191,24 @@
           <button class="big c-meas" id="btnMeasArea"><svg class="ic"><use href="#i-area"/></svg><span data-i18n="btnMeasArea">Fläche</span></button>
           <button class="big c-meas" id="btnMeasAngle"><svg class="ic"><use href="#i-angle"/></svg><span data-i18n="btnMeasAngle">Winkel</span></button>
         </div><div class="gcap" data-i18n="gMeasure">Messen</div></div>
+      </div>
+      <div class="rpanel" data-tab="alte">
+        <div class="grp"><div class="gbody"><div class="olPad">
+          <span data-i18n="olNewEnd">Neues Ende</span><button class="olb" data-ol="b,-50">−50</button><button class="olb" data-ol="b,-10">−10</button><button class="olb" data-ol="b,-1">−1</button><button class="olb" data-ol="b,1">+1</button><button class="olb" data-ol="b,10">+10</button><button class="olb" data-ol="b,50">+50</button>
+          <span data-i18n="olOldEnd">Altes Ende</span><button class="olb" data-ol="a,-50">−50</button><button class="olb" data-ol="a,-10">−10</button><button class="olb" data-ol="a,-1">−1</button><button class="olb" data-ol="a,1">+1</button><button class="olb" data-ol="a,10">+10</button><button class="olb" data-ol="a,50">+50</button>
+        </div></div><div class="gcap" data-i18n="gOlStep">Linien dazu / weg</div></div>
+        <div class="grp"><div class="gbody">
+          <button class="big c-elev" id="olPlay"><svg class="ic"><use href="#i-play"/></svg><span data-i18n="olPlay">Abspielen</span></button>
+          <button class="big c-elev" id="olPrev"><svg class="ic"><use href="#i-up"/></svg><span data-i18n="olPrev">Alles davor</span></button>
+          <button class="big c-elev" id="olNext"><svg class="ic"><use href="#i-down"/></svg><span data-i18n="olNext">Alles danach</span></button>
+          <button class="big c-elev" id="olAll"><svg class="ic"><use href="#i-spacing"/></svg><span data-i18n="olAll">Alle Linien</span></button>
+          <button class="big c-elev" id="olFit"><svg class="ic"><use href="#i-fit"/></svg><span data-i18n="olFit">Einpassen</span></button>
+        </div><div class="gcap" data-i18n="gOlGo">Gruppe</div></div>
+        <div class="grp"><div class="gbody"><div class="gchecks">
+          <button class="lbtn on" id="olAge"><svg class="ic"><use href="#i-eye"/></svg><span data-i18n="olAge">Farbe nach Alter</span></button>
+          <button class="lbtn" id="olRest"><svg class="ic"><use href="#i-eyeoff"/></svg><span data-i18n="olRest">Übrige Linien grau</span></button>
+          <button class="lbtn" id="olWidth"><svg class="ic"><use href="#i-eyeoff"/></svg><span data-i18n="olWidth">Arbeitsbreite</span></button>
+        </div></div><div class="gcap" data-i18n="gShow">Anzeigen</div></div>
       </div>
       <div class="rpanel" data-tab="hoehen">
         <div class="grp"><div class="gbody">
@@ -299,6 +319,31 @@
         <div id="flagList" class="muted">–</div>
         <div class="muted" style="margin-top:6px" data-i18n="flagHelp">Fahne ziehen zum Verschieben, anklicken zum Bearbeiten.</div>
       </div>
+      <div class="pp" data-tab="alte">
+        <div class="toolSlot"></div>
+        <h2 data-i18n="hOl">Alte Linien</h2>
+        <div id="olEmpty" class="info">–</div>
+        <div id="olBox">
+          <div id="olInfo" class="info">–</div>
+          <div class="elrow"><span data-i18n="olFirst">Erste (älteste) Linie</span><input type="number" id="olAn" class="olNum" min="1" step="1"><input type="range" id="olA" min="1" step="1"></div>
+          <div class="elrow"><span data-i18n="olLast">Letzte (neueste) Linie</span><input type="number" id="olBn" class="olNum" min="1" step="1"><input type="range" id="olB" min="1" step="1"></div>
+          <div class="olRamp"><span data-i18n="olOlder">älter</span><i></i><span data-i18n="olNewer">neuer</span></div>
+          <div id="olPick" class="info" style="display:none"><b id="olPickT"></b>
+            <div class="row"><button id="olFrom" data-i18n="olFrom">Hier anfangen</button><button id="olTo" data-i18n="olTo">Hier aufhören</button><button id="olDrop"></button></div></div>
+          <div class="muted" id="olSplitT"></div><div id="olSplits"></div>
+          <h2 data-i18n="hOlSave">Diese Linien für SureTrack speichern</h2>
+          <label class="olf"><span data-i18n="olName">Name (z. B. Erntejahr)</span><input id="olName" maxlength="100" placeholder="2025"></label>
+          <div class="row"><label class="olf"><span data-i18n="olDate">Datum</span><input type="date" id="olDate"></label><label class="olf"><span data-i18n="olWork">Arbeit</span><input id="olWork" data-i18n-ph="olWorkPh"></label></div>
+          <div class="row"><label class="olf"><span data-i18n="olRows">Reihen</span><input type="number" id="olRows" min="1" max="200" step="1"></label><label class="olf"><span data-i18n="olSp">Abstand (m)</span><input type="number" id="olSp" min="0.05" max="10" step="0.001"></label><label class="olf"><span data-i18n="olSpIn">Abstand (Zoll)</span><input type="number" id="olSpIn" min="2" max="393" step="0.25"></label></div>
+          <div class="muted" id="olW"></div>
+          <button class="primary" id="olSave" data-i18n="olSave">Speichern</button>
+          <div class="muted" id="olSaveInfo"></div>
+          <h2 data-i18n="hOlMore">Mehr</h2>
+          <label class="elrow"><span data-i18n="olMin">Kürzere Linien ausblenden</span><b id="olMinV"></b><input type="range" id="olMin" min="5" max="100" step="5"></label>
+          <label class="elrow"><span data-i18n="olSpeed">Tempo beim Abspielen</span><b id="olSpeedV"></b><input type="range" id="olSpeed" min="1" max="30" step="1"></label>
+          <ul class="muted" data-i18n-html="olHelp"></ul>
+        </div>
+      </div>
       <div class="pp" data-tab="hoehen">
         <h2 data-i18n="hElev">Höhen</h2>
         <div id="elInfo" class="info">–</div>
@@ -318,11 +363,11 @@
   <footer id="statusbar"><span id="status"></span><span id="sbCoord"></span></footer>
 </div>
 
-<script src="js/01-i18n.js?v=f518652e"></script>
-<script src="js/02-map.js?v=c5df1665"></script>
-<script src="js/03-files.js?v=76c6b0e4"></script>
+<script src="js/01-i18n.js?v=7584154e"></script>
+<script src="js/02-map.js?v=8037ecff"></script>
+<script src="js/03-files.js?v=38a554da"></script>
 <script src="js/03b-agopenweb.js?v=1cc537db"></script>
-<script src="js/04-layers.js?v=2d02f494"></script>
+<script src="js/04-layers.js?v=015c2e3a"></script>
 <script src="js/05-boundary-tools.js?v=2424c467"></script>
 <script src="js/06-export.js?v=55ec5422"></script>
 <script src="js/07-import.js?v=ce6599a5"></script>
@@ -334,9 +379,10 @@
 <script src="js/13-settings.js?v=debe1d2d"></script>
 <script src="js/14-headland-tram-tools.js?v=233753d4"></script>
 <script src="js/15-measure.js?v=cd23da51"></script>
-<script src="js/16-ui.js?v=36ec48ac"></script>
+<script src="js/16-ui.js?v=71b1c215"></script>
 <script src="js/17-maps.js?v=653e58aa"></script>
 <script src="js/18-gps.js?v=0cadca04"></script>
 <script src="js/19-elevation.js?v=d16bf515"></script>
+<script src="js/20-old-lines.js?v=e280e979"></script>
 </body>
 </html>

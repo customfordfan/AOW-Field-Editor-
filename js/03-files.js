@@ -272,7 +272,7 @@ const stamp = () => { const d = new Date(), p = x => String(x).padStart(2, '0');
 
 // ---------- Felder-Ordner (wird im Browser gemerkt) ----------
 const $ = id => document.getElementById(id);
-let rootHandle = null, aogRoot = null, fieldNames = [], currentField = '', rootLabel = '';
+let rootHandle = null, aogRoot = null, soloDir = null, fieldNames = [], currentField = '', rootLabel = '';
 function showRoot(name) { rootLabel = name; $('rootName').textContent = t('rootIs', name); }
 
 function idb(mode, fn) {
@@ -292,7 +292,18 @@ const idbSet = (k, v) => idb('readwrite', st => st.put(v, k));
 
 // Gewählt wird der Ordner AgOpenGPS (darin Fields und die Fahrzeug-/Geräteprofile) – oder wie früher direkt Fields
 async function useRoot(h) {
-  aogRoot = null; rootHandle = h; rootAow = /agopenweb/i.test(h.name);
+  // Ein einzelner Feldordner (z. B. eine Kopie auf dem Desktop): das Feld selbst öffnen. Der Ordner darüber ist nicht
+  // erreichbar, deshalb geht alles, was andere Feldordner braucht (neu, umbenennen, löschen, teilen), dort nicht
+  const isAow = await aowIsField(h), single = isAow || await h.getFileHandle('Field.txt').then(() => true, () => false);
+  if (single) {
+    aogRoot = null; rootHandle = null; soloDir = h; rootAow = isAow;
+    showRoot(h.name);
+    $('btnRegrant').style.display = 'none';
+    fieldNames = [h.name];
+    loadProfiles();
+    return openField(h.name);
+  }
+  aogRoot = null; soloDir = null; rootHandle = h; rootAow = /agopenweb/i.test(h.name);
   try { rootHandle = await h.getDirectoryHandle('Fields'); aogRoot = h; } catch (e) { /* direkt der Fields-Ordner */ }
   showRoot(h.name);
   $('btnRegrant').style.display = 'none';
@@ -321,8 +332,11 @@ $('btnRoot').onclick = async () => {
   if (!window.showDirectoryPicker) { $('fallback').style.display = 'block'; return; }
   try {
     const h = await window.showDirectoryPicker({ id: 'aogFields', mode: 'readwrite', startIn: 'documents' });
-    await useRoot(h);
-    try { await idbSet('root', h); } catch (e) { /* Merken nicht möglich – dann eben jedes Mal wählen */ }
+    const go = async () => {
+      await useRoot(h);
+      try { await idbSet('root', h); } catch (e) { /* Merken nicht möglich – dann eben jedes Mal wählen */ }
+    };
+    if (unsaved) askDiscard('hFields', 'discardOpen', h.name, go); else await go();
   } catch (e) { if (e.name !== 'AbortError') setStatus(t('error', e.message), 'err'); }
 };
 
@@ -427,7 +441,7 @@ try { const m = sessionStorage.getItem('aogMsg'); if (m) { sessionStorage.remove
 
 async function openField(name) {
   try {
-    const d = await rootHandle.getDirectoryHandle(name);
+    const d = soloDir || await rootHandle.getDirectoryHandle(name);
     load(await readDir(d));
     dirHandle = d; currentField = name;
     renderFieldList(); updateInfo(); updateTitle();

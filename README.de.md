@@ -110,7 +110,7 @@ Die Bedienung ist aufgebaut wie in Office: Oben gibt es Register für **Feld, Gr
 - **Traktor live**: Läuft AgOpenWeb auf demselben Rechner, zeigt „Verbinden“ den Traktor und seine Spur auf dem Gelände. Der Editor sieht nur zu und gibt die Bedienung sofort zurück.
 
 **Felder-Liste**
-- Einmal den Ordner `Dokumente\AgOpenGPS` oder `Dokumente\AgOpenWeb` wählen. Danach stehen alle Felder in einer Liste mit Suche, ein Klick öffnet das Feld. Fahrzeuge und Geräte liest der Editor aus demselben Ordner. Der Ordner wird gemerkt. (Wer nur `Fields` wählt, kann die Felder bearbeiten, hat aber keine Fahrzeug-/Geräteprofile.)
+- Einmal den Ordner `Dokumente\AgOpenGPS` oder `Dokumente\AgOpenWeb` wählen. Danach stehen alle Felder in einer Liste mit Suche, ein Klick öffnet das Feld. Fahrzeuge und Geräte liest der Editor aus demselben Ordner. Der Ordner wird gemerkt. (Wer nur `Fields` wählt, kann die Felder bearbeiten, hat aber keine Fahrzeug-/Geräteprofile.) Auch der Ordner eines einzelnen Feldes geht, etwa eine Kopie auf dem Desktop: Das Feld öffnet sich sofort, aber Anlegen, Umbenennen, Löschen, Teilen und Kombinieren brauchen den Ordner darüber.
 
 **AgOpenWeb**
 - `Dokumente\AgOpenWeb` wählen, dann geht alles oben auch mit dessen Feldern (`field.geojson`), mit diesen Unterschieden:

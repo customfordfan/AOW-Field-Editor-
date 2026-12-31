@@ -339,15 +339,18 @@ const oldLines = (() => {
     else if (e.key === 'Escape' && pick >= 0) { pick = -1; update(); }
   }, true);
 
+  // die eigene Ebene der Kontur und die Spuren samt Namen würden die alten Linien verdecken
+  const COVERING = ['contour', 'tracks'], uncover = () => COVERING.forEach(id => map.removeLayer(exLayers[id]));
+
   return {
     rowsOf,
     show(on) {
       if (on === shown) return;
       shown = on;
-      if (on) { read(); layer.addTo(map); map.removeLayer(exLayers.contour); update(); }
-      else { stop(); layer.remove(); showLayer('contour'); }
+      if (on) { read(); layer.addTo(map); uncover(); update(); }
+      else { stop(); layer.remove(); COVERING.forEach(showLayer); }
     },
-    refresh() { if (!shown) return; map.removeLayer(exLayers.contour); if (read()) update(); },
+    refresh() { if (!shown) return; uncover(); if (read()) update(); },
     lang() { update(); }
   };
 })();

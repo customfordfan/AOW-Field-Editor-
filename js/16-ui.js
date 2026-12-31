@@ -19,6 +19,7 @@ function applyUi() {
   try { localStorage.setItem('aogUi', JSON.stringify(ui)); } catch (e) { }
   map.invalidateSize();
   if (typeof elevation !== 'undefined') elevation.show(ui.tab === 'hoehen');   // 3D-Ansicht liegt über der Karte (js/19-elevation.js)
+  if (typeof oldLines !== 'undefined') oldLines.show(ui.tab === 'alte');          // alte Linien (js/20-old-lines.js)
 }
 // Register anwählen blendet seine Ebenen ein (Fahnen, Spuren, Vorgewende, Fahrgassen)
 function showTab(tab) {
@@ -276,6 +277,7 @@ function applyLang(l) {
   if (typeof updateOrthoBtn === 'function') updateOrthoBtn();     // Knopf „Orthofoto …“ (js/17-maps.js)
   if (typeof gpsUi === 'function') gpsUi();                       // eigene Position (js/18-gps.js)
   if (typeof elevation !== 'undefined') elevation.lang();          // Höhen in 3D (js/19-elevation.js)
+  if (typeof oldLines !== 'undefined') oldLines.lang();            // alte Linien (js/20-old-lines.js)
 }
 document.querySelectorAll('[data-lang]').forEach(b => { b.onclick = () => applyLang(b.dataset.lang); });
 applyLang();

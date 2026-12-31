@@ -367,5 +367,6 @@ function initExtras() {
   renderLayerList();
   renderNames();
   if (typeof elevation !== 'undefined') elevation.refresh();       // nach Laden und Speichern (js/19-elevation.js)
+  if (typeof oldLines !== 'undefined') oldLines.refresh();         // alte Linien (js/20-old-lines.js)
   return bad;
 }

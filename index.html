@@ -6,7 +6,7 @@
 <title>AOG Field Editor</title>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
-<link rel="stylesheet" href="css/editor.css?v=8c676ac6">
+<link rel="stylesheet" href="css/editor.css?v=c5dce654">
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute">
@@ -83,7 +83,7 @@
       <button data-tab="vorgewende" data-i18n="tabVorgewende">Vorgewende</button>
       <button data-tab="fahrgassen" data-i18n="tabFahrgassen">Fahrgassen</button>
       <button data-tab="fahnen" data-i18n="tabFahnen">Fahnen</button>
-      <button data-tab="alte" data-i18n="tabAlte">Alte Linien</button>
+      <button data-tab="alte" data-i18n="tabAlte">Alte Linien umwandeln</button>
       <button data-tab="hoehen" data-i18n="tabHoehen">Höhen</button>
     </nav>
     <div id="ribbon">
@@ -330,7 +330,7 @@
           <div class="olRamp"><span data-i18n="olOlder">älter</span><i></i><span data-i18n="olNewer">neuer</span></div>
           <div id="olPick" class="info" style="display:none"><b id="olPickT"></b>
             <div class="row"><button id="olFrom" data-i18n="olFrom">Hier anfangen</button><button id="olTo" data-i18n="olTo">Hier aufhören</button><button id="olDrop"></button></div></div>
-          <div class="muted" id="olSplitT"></div><div id="olSplits"></div>
+          <div class="olGroups"><b id="olSplitT"></b><div id="olSplits"></div></div>
           <h2 data-i18n="hOlSave">Diese Linien für SureTrack speichern</h2>
           <label class="olf"><span data-i18n="olName">Name (z. B. Erntejahr)</span><input id="olName" maxlength="100" placeholder="2025"></label>
           <div class="row"><label class="olf"><span data-i18n="olDate">Datum</span><input type="date" id="olDate"></label><label class="olf"><span data-i18n="olWork">Arbeit</span><input id="olWork" data-i18n-ph="olWorkPh"></label></div>
@@ -363,7 +363,7 @@
   <footer id="statusbar"><span id="status"></span><span id="sbCoord"></span></footer>
 </div>
 
-<script src="js/01-i18n.js?v=06eb6999"></script>
+<script src="js/01-i18n.js?v=a829af3c"></script>
 <script src="js/02-map.js?v=8037ecff"></script>
 <script src="js/03-files.js?v=76c6b0e4"></script>
 <script src="js/03b-agopenweb.js?v=1cc537db"></script>
@@ -383,6 +383,6 @@
 <script src="js/17-maps.js?v=653e58aa"></script>
 <script src="js/18-gps.js?v=0cadca04"></script>
 <script src="js/19-elevation.js?v=d16bf515"></script>
-<script src="js/20-old-lines.js?v=e280e979"></script>
+<script src="js/20-old-lines.js?v=18a672df"></script>
 </body>
 </html>
